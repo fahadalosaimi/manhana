@@ -62,7 +62,8 @@ if(!RM&&'IntersectionObserver' in window){
 }
 for(const p of pages)ioP.observe(p);
 setNavH();
-addEventListener('resize',setNavH);
+// the nav's height changes when the web fonts arrive, with the language, the text size and the width
+new ResizeObserver(setNavH).observe(document.querySelector('nav'));
 addEventListener('scroll',onScroll,{passive:true});
 onScroll();
 boot();
