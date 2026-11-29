@@ -1,14 +1,14 @@
 // Manhana — Ramadan day: iftar and suhoor over 24 hours, split iftar and taraweeh walk.
-import { app } from './state.js';
+import { app, curProfile } from './state.js';
 import { $ } from './dom.js';
 import { num, S, tr } from './i18n.js';
-import { minsAbove, peakIn, PROFILES, sim } from './model.js';
+import { minsAbove, peakIn, sim } from './model.js';
 import { countUp, drawChart, statsHTML } from './chart.js';
 
 const START=16*60;
 const toMin=v=>{const [h,m]=v.split(':').map(Number);let t=h*60+m-START;if(t<0)t+=1440;return t};
 export const clock=t=>{const m=(t+START)%1440,h=Math.floor(m/60),mm=m%60;return(app.lang==='ar'?num(h)+':'+(mm<10?'٠':'')+num(mm):String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0'))};
-export const drawRam=()=>{const p=PROFILES[app.profile];const tI=toMin($('tIft').value||'18:00'),tS=toMin($('tSuh').value||'04:00');
+export const drawRam=()=>{const p=curProfile();const tI=toMin($('tIft').value||'18:00'),tS=toMin($('tSuh').value||'04:00');
   const plan=sim(p,[{t:tI,items:[...app.ram.ift,...app.ram.main]},{t:tS,items:app.ram.suh}],[],1440);
   const alt=sim(p,[{t:tI,items:app.ram.ift},{t:$('rSplit').checked?tI+40:tI,items:app.ram.main},{t:tS,items:app.ram.suh}],$('rWalk').checked?[{t:tI+120,dur:40,k:0.6}]:[],1440);
   const pk=peakIn(plan,tI,tS),pk2=peakIn(alt,tI,tS),pS=peakIn(plan,tS,Math.min(1440,tS+300));

@@ -1,8 +1,8 @@
 // Manhana — Swaps and tips: local suggestions or AI proposals, each re-simulated and kept only if it lowers the peak.
-import { app } from './state.js';
+import { app, curProfile } from './state.js';
 import { $, esc, RM } from './dom.js';
 import { num, S, tr } from './i18n.js';
-import { peakIn, PROFILES, sim } from './model.js';
+import { peakIn, sim } from './model.js';
 import { spark } from './chart.js';
 
 export const markSug=()=>{for(const c of document.querySelectorAll('.sug')){const on=app.altOverride&&app.altOverride.i===+c.dataset.i;c.classList.toggle('on',on);const b=c.querySelector('button');if(b)b.textContent=on?S().sgShown:S().sgShow}};
@@ -14,7 +14,7 @@ export const localSugs=()=>{const l=S().loc,out=[],big=[...app.items].sort((a,b)
   out.push({title:l.walk,why:l.walkW,kind:'walk',items:app.items.slice(),walk:30});
   if(big&&big.carbs>0)out.push({title:l.combo.replace('{f}',big.name),why:l.comboW,kind:'combo',items:app.items.map(it=>it===big?{...it,carbs:it.carbs/2}:it),walk:15});
   return out};
-export const renderSugs=()=>{const p=PROFILES[app.profile],base=sim(p,[{t:0,items:app.items}],[],240),pk0=peakIn(base,0,240).g;
+export const renderSugs=()=>{const p=curProfile(),base=sim(p,[{t:0,items:app.items}],[],240),pk0=peakIn(base,0,240).g;
   const scored=app.sugs.map((sg,i)=>{const c=sim(p,[{t:0,items:sg.items}],sg.walk?[{t:15,dur:sg.walk,k:1}]:[],240);return{...sg,i,curve:c,pk:peakIn(c,0,240).g,drop:pk0-peakIn(c,0,240).g}}).filter(x=>x.drop>0.5).sort((a,b)=>b.drop-a.drop);
   app.sugs=scored;if(!scored.length){$('sugs').innerHTML=`<p class="note">${esc(S().sgNone)}</p>`;return}
   const K={swap:S().kSwap,portion:S().kPortion,walk:S().kWalk,combo:S().kCombo};
