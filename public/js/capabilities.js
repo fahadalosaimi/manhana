@@ -1,0 +1,30 @@
+// Manhana — Capabilities: AI, voice in and voice out. Claude artifact capabilities when present, else the public API and Web Speech.
+import { app } from './state.js';
+import { $ } from './dom.js';
+import { S } from './i18n.js';
+import { run } from './meal.js';
+
+let ttsFn=null;
+const bootPublic=async()=>{
+  try{const r=await fetch('/api/ai',{method:'GET'});if(r.ok){const j=await r.json();if(j&&j.ok)app.aiMode='server'}}catch(e){}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){const mic=$('mic');mic.hidden=false;let rec=null;
+    mic.addEventListener('click',()=>{if(rec){rec.stop();return}rec=new SR();rec.lang=app.lang==='ar'?'ar-SA':'en-US';rec.interimResults=true;$('mealTxt').value='';mic.classList.add('on');mic.textContent=S().micStop;
+      rec.onresult=e=>{let fin='',part='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript+' '):(part+=r[0].transcript));$('mealTxt').value=fin.trim();$('status').textContent=part?'… '+part:''};
+      rec.onerror=e=>{$('status').textContent=e.error==='not-allowed'?S().micNo:S().micErr};
+      rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent=S().mic;if($('mealTxt').value.trim())run()};
+      try{rec.start()}catch(e){rec=null;mic.classList.remove('on')}})}
+  if(window.speechSynthesis){const b=$('listen');b.hidden=false;
+    b.addEventListener('click',()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();b.textContent=S().listen;return}const u=new SpeechSynthesisUtterance(app.lastSay);u.lang=app.lang==='ar'?'ar-SA':'en-US';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(app.lang==='ar'?'ar':'en'));if(v)u.voice=v;u.onend=()=>{b.textContent=S().listen};b.textContent=S().listenStop;speechSynthesis.speak(u)})}};
+export const boot=async()=>{if(!window.claude||!window.claude.use){bootPublic();return}
+  try{app.sampleFn=await window.claude.use('sample')}catch(e){app.sampleFn=null}
+  let d=null;try{d=await window.claude.use('dictation')}catch(e){d=null}
+  if(d){const mic=$('mic');mic.hidden=false;let on=false;
+    d.onPartial(({text})=>{$('status').textContent='… '+text});
+    d.onFinal(({text})=>{const m=$('mealTxt');m.value=(m.value?m.value+' ':'')+text;$('status').textContent=''});
+    d.onState(({state})=>{on=state==='listening';mic.classList.toggle('on',on);mic.textContent=on?S().micStop:S().mic;if(!on&&$('mealTxt').value.trim())run()});
+    mic.addEventListener('click',()=>{if(on){d.stop().catch(()=>{});return}$('mealTxt').value='';d.start().catch(e=>{$('status').textContent=e&&e.code==='not_granted'?S().micNo:S().micErr})})}
+  try{ttsFn=await window.claude.use('tts')}catch(e){ttsFn=null}
+  if(ttsFn){const b=$('listen');b.hidden=false;let speaking=false;
+    ttsFn.onState(({state})=>{speaking=state==='speaking';b.textContent=speaking?S().listenStop:S().listen});
+    b.addEventListener('click',()=>{if(speaking){ttsFn.stop();return}ttsFn.speak(app.lastSay,app.lang==='en'?{language:'en'}:{}).catch(e=>{if(e&&e.code==='not_granted')b.hidden=true})})}};
