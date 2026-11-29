@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 .vercel/
 
+
+# Local Netlify folder
+.netlify
