@@ -68,13 +68,23 @@ replays on nav-logo click.
 
 ## Open work (in order)
 
-1. Netlify deploys have failed since commit 0e91548 (live site stuck on 3393c68). Started right
-   after the secret API key was added; suspect Netlify secret scanning. Read the deploy log first.
-2. Split `index.html` into `css/`, `js/model.js`, `js/ui.js`, `js/ai.js` etc.; make the model a
+1. Split `index.html` into `css/`, `js/model.js`, `js/ui.js`, `js/ai.js` etc.; make the model a
    single module used by both the page and the tests; delete the stale `research/model.js` copy.
-3. GitHub Actions running the tests on every push.
-4. README: screenshots, licence, the equations.
-5. Demo script and pitch; testing with 3+ real people of different ages.
+2. GitHub Actions running the tests on every push.
+3. README: screenshots, licence, the equations.
+4. Demo script and pitch; testing with 3+ real people of different ages.
+5. Small: on the public site the status line says "Done" even when the meal was read by the local
+   dictionary (`index.html` ~line 583 overwrites `stLocal` whenever `sampleFn` is null). The
+   table label is correct.
+
+## Deploy notes
+
+- Netlify secrets scanning fails the build (exit code 2) if a secret env var's value appears in
+  any repo file. Deploys 0e91548..d52e648 failed because `ANTHROPIC_API_KEY`'s stored value was
+  not a real key and matched every line naming the variable. Fixed 29 Nov 2026 by re-entering
+  the real key; first good deploy 8253aed. Don't turn scanning off to get a deploy through.
+- The Anthropic account has no credit yet, so `POST /api/ai` returns 502 on the live site and
+  the page falls back to the local dictionary. That is expected until credit is added.
 
 ## Working with the owner
 
