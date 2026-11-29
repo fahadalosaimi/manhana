@@ -34,6 +34,8 @@ Live: https://manhana.netlify.app · Repo: https://github.com/fahadalosaimi/manh
 - `npm start` (serves `public/`) or `netlify dev` for the function too. Opening the file directly
   (`file://`) does not work any more: browsers block ES modules there.
 - `npm test` — must pass before every push.
+- As a Claude artifact: publish `public/index.html` with `css/`, `js/` and `fonts/` as supporting
+  files and capabilities `sample`, `dictation`, `tts`. ES modules load there (checked 30 Nov 2026).
 - Changing the model on purpose changes the golden values: regenerate `tests/golden/model.json`
   in the same commit and say why in the message.
 - In the page, AI runs through Claude's `sample` capability when hosted as a Claude artifact,
