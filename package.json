@@ -1,0 +1,13 @@
+{
+  "name": "manhana",
+  "private": true,
+  "description": "Educational blood-sugar simulator for Saudi users",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve@14.2.4 public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

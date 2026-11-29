@@ -10,21 +10,34 @@ Live: https://manhana.netlify.app · Repo: https://github.com/fahadalosaimi/manh
 
 ## Layout
 
-- `index.html` — the whole front end (HTML, CSS, JS in one file, ~900 lines). No build step.
+- `public/` — the site (Netlify publishes only this folder). No build step.
+  - `index.html` — markup, plus the tiny inline intro guard that must run before first paint.
+  - `css/main.css` — all styles.
+  - `js/` — ES modules. `model.js` is pure (no DOM, no storage) and is what the tests import.
+    `state.js` holds the shared state in one `app` object. `i18n.js` (strings `L.ar`/`L.en`),
+    `foods.js` (date studies, food table, local parser), `ai.js`, `chart.js`, `meal.js`,
+    `suggest.js`, `ramadan.js`, `settings.js`, `intro.js`, `nav.js`, `capabilities.js`.
+    Modules only declare; `main.js` restores settings and wires everything in a fixed order.
+  - `fonts/` — SaudiWeb Bold (الخط السعودي) and Alnaseeb (حرف النسيب), free from the Saudi
+    Ministry of Culture (engage.moc.gov.sa/fonts). Body text uses IBM Plex Sans Arabic.
+  - `brand/index.html` — the visual identity board (logo, palette, type, voice, UI pieces).
 - `netlify/functions/ai.mjs` — AI endpoint at `/api/ai`. Holds `ANTHROPIC_API_KEY` (Netlify env,
   marked secret). Accepts only named tasks (`parse`, `suggest`) with length-limited data, builds
   the prompt server-side, returns only validated JSON. GET returns `{ok: bool}`.
-- `netlify.toml` — publish `.`, functions dir, security headers (CSP etc.), blocks `/research/*`.
-- `fonts/` — SaudiWeb Bold (الخط السعودي) and Alnaseeb (حرف النسيب), free from the Saudi Ministry
-  of Culture (engage.moc.gov.sa/fonts). Body text uses IBM Plex Sans Arabic for readability.
-- `brand/index.html` — the visual identity board (logo, palette, type, voice, UI pieces).
-- `research/model.js` — older reference copy of the model (out of date: walking effect 0.02 here,
-  0.01 in `index.html`). `research/ai.test.mjs` — tests for the function with the API mocked.
+- `netlify.toml` — publish `public`, functions dir, security headers (CSP etc.).
+- `tests/` — `npm test` (node --test): function tests with the API mocked, model tests against
+  golden values from the pre-split page (`tests/golden/model.json`, exact match), ar/en key parity.
+- `.github/workflows/test.yml` — runs `npm test` on every push and pull request.
 
 ## Run and test
 
-- Open `index.html` in a browser, or `netlify dev` for the function too.
-- `node research/ai.test.mjs` — function tests (must pass).
+- `npm start` (serves `public/`) or `netlify dev` for the function too. Opening the file directly
+  (`file://`) does not work any more: browsers block ES modules there.
+- `npm test` — must pass before every push.
+- As a Claude artifact: publish `public/index.html` with `css/`, `js/` and `fonts/` as supporting
+  files and capabilities `sample`, `dictation`, `tts`. ES modules load there (checked 30 Nov 2026).
+- Changing the model on purpose changes the golden values: regenerate `tests/golden/model.json`
+  in the same commit and say why in the message.
 - In the page, AI runs through Claude's `sample` capability when hosted as a Claude artifact,
   through `/api/ai` on the public site, and falls back to a local food dictionary otherwise.
   Mic and read-aloud use Claude capabilities in artifacts and the Web Speech API elsewhere.
@@ -68,14 +81,10 @@ replays on nav-logo click.
 
 ## Open work (in order)
 
-1. Split `index.html` into `css/`, `js/model.js`, `js/ui.js`, `js/ai.js` etc.; make the model a
-   single module used by both the page and the tests; delete the stale `research/model.js` copy.
-2. GitHub Actions running the tests on every push.
-3. README: screenshots, licence, the equations.
-4. Demo script and pitch; testing with 3+ real people of different ages.
-5. Small: on the public site the status line says "Done" even when the meal was read by the local
-   dictionary (`index.html` ~line 583 overwrites `stLocal` whenever `sampleFn` is null). The
-   table label is correct.
+1. README: screenshots, licence, the equations.
+2. Demo script and pitch; testing with 3+ real people of different ages.
+3. Small: the Ramadan status line says "Done" even when the meals were read by the local
+   dictionary (`ramGo` handler in `js/main.js`); use `parseStatus` like the main meal does.
 
 ## Deploy notes
 

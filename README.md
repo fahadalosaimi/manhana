@@ -18,7 +18,7 @@
 
 ## كيف ينحسب
 
-نموذج امتصاص من حجرتين للأمعاء مع نموذج Bergman المصغّر للجلوكوز والإنسولين. الملفات مضبوطة بحيث قراءة الساعتين بعد ٧٥ غ جلوكوز تطلع في حدودها الطبية (أقل من ١٤٠، ١٤٠–١٩٩، ٢٠٠ فأكثر). النموذج المرجعي واختباراته في `research/model.js`.
+نموذج امتصاص من حجرتين للأمعاء مع نموذج Bergman المصغّر للجلوكوز والإنسولين. الملفات مضبوطة بحيث قراءة الساعتين بعد ٧٥ غ جلوكوز تطلع في حدودها الطبية (أقل من ١٤٠، ١٤٠–١٩٩، ٢٠٠ فأكثر). النموذج في `public/js/model.js`، واختباراته في `tests/model.test.mjs`.
 
 قيم المؤشر السكري للتمر من:
 AlGeffari et al., *Glycemic indices, glycemic load and glycemic response for seventeen varieties of dates grown in Saudi Arabia*, Annals of Saudi Medicine, 2016. https://pubmed.ncbi.nlm.nih.gov/27920411/
@@ -27,7 +27,13 @@ AlGeffari et al., *Glycemic indices, glycemic load and glycemic response for sev
 
 ## التشغيل والنشر
 
-الواجهة صفحة واحدة `index.html` بدون أي بناء.
+الواجهة في مجلد `public/` (HTML و CSS و ES modules) بدون أي بناء. للتشغيل على جهازك:
+
+```
+npm start
+```
+
+أو `netlify dev` عشان يشتغل خادم الذكاء الاصطناعي معها. فتح `index.html` مباشرة من الملفات ما يشتغل، لأن المتصفحات تمنع الـ modules من `file://`.
 
 النشر على Netlify:
 
@@ -49,17 +55,23 @@ AlGeffari et al., *Glycemic indices, glycemic load and glycemic response for sev
 ## الاختبارات
 
 ```
-node research/ai.test.mjs
+npm test
 ```
+
+تشتغل تلقائيًا مع كل push عن طريق GitHub Actions.
 
 ## الهيكل
 
 ```
-index.html                  الواجهة كاملة
+public/                     الموقع (Netlify ينشر هذا المجلد بس)
+  index.html                الصفحة
+  css/main.css              التنسيق
+  js/model.js               النموذج (بدون DOM، تستخدمه الصفحة والاختبارات)
+  js/*.js                   باقي الواجهة، و main.js نقطة البداية
+  fonts/  brand/            الخطوط ولوحة الهوية
 netlify/functions/ai.mjs    خادم الذكاء الاصطناعي (يحفظ المفتاح)
 netlify.toml                إعدادات النشر
-research/model.js           النموذج المرجعي لاختبار المعاملات
-research/ai.test.mjs        اختبارات خادم الذكاء الاصطناعي
+tests/                      اختبارات الخادم والنموذج والترجمة
 ```
 
 ## الخطوط
@@ -67,5 +79,5 @@ research/ai.test.mjs        اختبارات خادم الذكاء الاصطن�
 - **الخط السعودي (SaudiWeb Bold)** و**حرف النسيب (Alnaseeb)** من وزارة الثقافة السعودية، متاحة مجانًا للأفراد والجهات عبر منصة الخطوط: https://engage.moc.gov.sa/fonts
 - IBM Plex Sans Arabic من Google Fonts.
 
-ملفات الخطوط في مجلد `fonts/` حقوقها لأصحابها وتخضع لشروط وزارة الثقافة.
+ملفات الخطوط في مجلد `public/fonts/` حقوقها لأصحابها وتخضع لشروط وزارة الثقافة.
 

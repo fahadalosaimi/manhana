@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منحنى</title>
+<meta name="description" content="منحنى: اكتب وش أكلت ونرسم لك منحنى سكر الدم المتوقع، مع بدائل ونصايح ووضع رمضان.">
+<meta name="theme-color" content="#5a2d13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/dom.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/model.js">
+<link rel="modulepreload" href="js/foods.js">
+<link rel="modulepreload" href="js/ai.js">
+<link rel="modulepreload" href="js/chart.js">
+<link rel="modulepreload" href="js/meal.js">
+<link rel="modulepreload" href="js/suggest.js">
+<link rel="modulepreload" href="js/ramadan.js">
+<link rel="modulepreload" href="js/settings.js">
+<link rel="modulepreload" href="js/intro.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/capabilities.js">
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#5a2d13"/>
+    <rect x="8" y="34" width="48" height="11" rx="3" fill="#f5e8d4" opacity=".16"/>
+    <path d="M9 44C20 44 22 16 33 16S45 42 55 37" fill="none" stroke="#e5a92f" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="16" r="5" fill="#fff3d6"/>
+    <polygon points="10,58 14,52 18,58" fill="#e5a92f"/><polygon points="18,58 22,52 26,58" fill="#c0303f"/><polygon points="26,58 30,52 34,58" fill="#e5a92f"/><polygon points="34,58 38,52 42,58" fill="#c0303f"/><polygon points="42,58 46,52 50,58" fill="#e5a92f"/>
+  </symbol>
+  <pattern id="sadu" width="48" height="26" patternUnits="userSpaceOnUse">
+    <rect width="48" height="26" fill="var(--date)"/>
+    <polygon points="0,26 12,9 24,26" fill="var(--gold)"/><polygon points="24,26 36,9 48,26" fill="var(--sand)"/>
+    <polygon points="6,26 12,17 18,26" fill="var(--date)"/><polygon points="30,26 36,17 42,26" fill="var(--hi)"/>
+    <polygon points="12,0 18,6 12,12 6,6" fill="var(--sand)"/><polygon points="36,0 42,6 36,12 30,6" fill="var(--gold)"/>
+    <circle cx="24" cy="6" r="1.6" fill="var(--gold)"/><circle cx="0" cy="6" r="1.6" fill="var(--gold)"/><circle cx="48" cy="6" r="1.6" fill="var(--gold)"/>
+    <rect y="0" width="48" height="2" fill="var(--ink)" opacity=".35"/>
+  </pattern>
+</defs></svg>
+
+<nav>
+  <svg class="sadu" aria-hidden="true" style="height:10px"><rect class="drift" width="200%" height="10" fill="url(#sadu)"/></svg>
+  <div class="navin">
+    <a class="brand" href="#top" aria-label="منحنى">
+      <svg class="mark" width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="word"><span data-t="brand">منحنى</span><small data-t="tag">كل لقمة لها منحنى</small></span>
+    </a>
+    <div class="links"><a href="#meal" data-t="navMeal">وجبتك</a><a href="#how" data-t="navHow">كيف يشتغل</a><a href="#ramadan" data-t="navRam">رمضان</a></div>
+    <div class="tools">
+      <button type="button" id="bLang" aria-label="English">EN</button>
+      <button type="button" id="bTheme" aria-label="الوضع"></button>
+      <button type="button" id="bFont" aria-pressed="false">أ+</button>
+    </div>
+  </div>
+</nav>
+
+<div id="splash" aria-hidden="true">
+  <svg class="sp-strip t" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
+  <svg class="contours" id="spCont" aria-hidden="true"></svg>
+  <div class="stage">
+    <svg class="logo" viewBox="-10 -10 84 84" id="spLogo">
+      <defs><clipPath id="spClip"><rect width="64" height="64" rx="18"/></clipPath>
+        <linearGradient id="spGl" x1="0" x2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity="0"/><stop offset=".5" stop-color="#fff2c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></linearGradient></defs>
+      <g id="spTile"><rect width="64" height="64" rx="18" fill="#5a2d13" stroke="#e5a92f" stroke-opacity=".35" stroke-width=".8"/></g>
+      <g clip-path="url(#spClip)">
+        <rect id="spBand" x="8" y="34" width="48" height="11" rx="3" fill="#f5e8d4" opacity="0"/>
+        <path id="spCurve" d="M9 44C20 44 22 16 33 16S45 42 55 37" fill="none" stroke="#e5a92f" stroke-width="5.5" stroke-linecap="round"/>
+        <g id="spTris"><polygon points="10,58 14,52 18,58" fill="#e5a92f"/><polygon points="18,58 22,52 26,58" fill="#c0303f"/><polygon points="26,58 30,52 34,58" fill="#e5a92f"/><polygon points="34,58 38,52 42,58" fill="#c0303f"/><polygon points="42,58 46,52 50,58" fill="#e5a92f"/></g>
+        <rect id="spSheen" x="-30" y="0" width="22" height="64" fill="url(#spGl)" opacity="0"/>
+      </g>
+      <circle id="spRing" cx="33" cy="16" r="5" fill="none" stroke="#fff3d6" stroke-width="1.2" opacity="0"/>
+      <circle id="spDot" cx="33" cy="16" r="5" fill="#fff3d6"/>
+      <g id="spSparks"></g>
+    </svg>
+    <p class="wm" id="spWord">منحنى</p>
+    <p class="tg" id="spTag">كل لقمة لها منحنى</p>
+  </div>
+  <button type="button" class="skip" id="spSkip">تخطي</button>
+  <svg class="sp-strip b" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
+</div>
+<script>{let show=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
+<div id="prog" aria-hidden="true"></div>
+<div class="dots" id="dots" role="navigation" aria-label="الأقسام"></div>
+<header class="band hero page" id="top">
+  <div class="wrap" id="meal">
+    <h1 data-t="h1">وش أكلت؟ نوريك وش بيسوي في سكرك</h1>
+    <p class="lead" data-t="lead">اكتب أكلك أو قله بصوتك مثل ما تتكلم، ونرسم لك وش بيصير لسكرك في الأربع ساعات الجاية.</p>
+    <div class="ask">
+      <textarea id="mealTxt" rows="2" data-ta="mealAria" aria-label="وش أكلت"></textarea>
+      <button type="button" id="mic" hidden data-t="mic">قلها بصوتك</button>
+      <button type="button" class="go" id="go" data-t="go">احسب</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="status" id="status" role="status"></div>
+    <div class="row">
+      <div class="seg" role="group" id="profiles"></div>
+      <label class="wt" for="wt"><span data-t="wtL">وزنك</span> <input id="wt" type="number" inputmode="numeric" min="30" max="200" step="1" value="70"> <span data-t="kg">كغ</span></label>
+      <button type="button" id="listen" hidden data-t="listen">اسمع النتيجة</button>
+    </div>
+    <div class="fig" role="img" data-ta="chartAria" aria-label="منحنى السكر"><svg id="chart"></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--date)"></i><span data-t="lgMeal">وجبتك</span></span>
+      <span><i style="background:var(--b)"></i><span data-t="lgAlt">لو غيّرت</span></span>
+      <span><i style="background:var(--me)"></i><span data-t="lgMe">منحناك أنت</span></span>
+      <span><i style="background:var(--ink);width:10px;height:10px;border-radius:50%"></i><span data-t="lgRd">قراءاتك</span></span>
+      <span><i style="background:var(--hi);height:2px"></i><span data-t="lgLim">حد ١٨٠</span></span>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+<svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
+
+<section class="band page" id="how">
+  <div class="wrap">
+    <h2 data-t="howH">سهل، أربع خطوات</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="20" y="14" width="130" height="56" rx="18" fill="var(--sand)"/><path d="M50 70l-8 18 26-18z" fill="var(--sand)"/><ellipse cx="62" cy="42" rx="11" ry="15" fill="var(--date)"/><ellipse cx="88" cy="42" rx="11" ry="15" fill="var(--date2)"/><ellipse cx="114" cy="42" rx="11" ry="15" fill="var(--date)"/><circle cx="170" cy="40" r="18" fill="var(--me)" opacity=".85"/><rect x="164" y="28" width="12" height="18" rx="6" fill="var(--card)"/></svg><h3><span class="num">١</span><span data-t="s1h">قل وش أكلت</span></h3><p class="note" data-t="s1p"></p></div>
+      <div class="step"><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="10" y="40" width="180" height="40" fill="var(--sand)"/><line x1="10" y1="32" x2="190" y2="32" stroke="var(--hi)" stroke-dasharray="5 4" stroke-width="2"/><path d="M10 74C50 74 60 12 100 14s50 56 90 58" fill="none" stroke="var(--date)" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="14" r="6" fill="var(--date)"/></svg><h3><span class="num">٢</span><span data-t="s2h">شوف المنحنى</span></h3><p class="note" data-t="s2p"></p></div>
+      <div class="step"><svg viewBox="0 0 200 96" aria-hidden="true"><path d="M10 74C50 74 60 12 100 14s50 56 90 58" fill="none" stroke="var(--line)" stroke-width="4"/><path d="M10 74C50 74 66 36 100 38s50 34 90 36" fill="none" stroke="var(--b)" stroke-width="4" stroke-dasharray="8 5"/><circle cx="160" cy="22" r="7" fill="var(--b)"/><path d="M160 30l-2 16-8 14M158 46l9 13M159 36l-10 6M160 36l10 4" stroke="var(--b)" stroke-width="4" stroke-linecap="round" fill="none"/></svg><h3><span class="num">٣</span><span data-t="s3h">جرّب «لو غيّرت»</span></h3><p class="note" data-t="s3p"></p></div>
+      <div class="step"><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="56" y="8" width="70" height="84" rx="16" fill="var(--me)"/><rect x="66" y="18" width="50" height="30" rx="6" fill="var(--card)"/><text x="91" y="40" text-anchor="middle" style="font:700 16px Readex Pro;fill:var(--me);stroke:none">١٤٦</text><circle cx="91" cy="70" r="10" fill="var(--card)"/><path d="M140 70C150 70 156 40 170 40s14 26 24 26" fill="none" stroke="var(--me)" stroke-width="4"/><circle cx="170" cy="40" r="5" fill="var(--ink)"/></svg><h3><span class="num">٤</span><span data-t="s4h">اضبطه على جسمك</span></h3><p class="note" data-t="s4p"></p></div>
+    </div>
+    <div class="gloss">
+      <div><b data-t="g1h"></b><span class="note" data-t="g1p"></span></div>
+      <div><b data-t="g2h"></b><span class="note" data-t="g2p"></span></div>
+      <div><b data-t="g3h"></b><span class="note" data-t="g3p"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band page" id="tune">
+  <div class="wrap cols">
+    <div class="panel">
+      <h2 data-t="itH">وش فهمنا من أكلك</h2>
+      <p class="note" id="parsedBy"></p>
+      <div class="scroll"><table class="it">
+        <thead><tr><th data-t="thFood"></th><th data-t="thQty"></th><th class="n" data-t="thCarb"></th><th class="n" data-t="thGi"></th><th data-t="thSrc"></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table></div>
+      <h3 style="margin-top:18px" data-t="wiH">لو غيّرت شوي؟</h3>
+      <label class="chk"><input type="checkbox" id="wHalf"><span data-t="wHalf"></span></label>
+      <label class="chk"><input type="checkbox" id="wWalk" checked><span data-t="wWalk"></span></label>
+      <label class="chk"><input type="checkbox" id="wSwap" checked><span data-t="wSwap"></span></label>
+    </div>
+    <div class="panel me">
+      <h2 data-t="calH">اضبطه على جسمك</h2>
+      <p data-t="calP"></p>
+      <div class="rd" id="readings"></div>
+      <button type="button" class="go" id="fit" style="background:var(--me);border-color:var(--me)" data-t="calBtn">اضبط منحناي</button>
+      <div class="figs" id="fitOut"></div>
+      <p class="note" id="fitNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band page" id="swap">
+  <div class="wrap">
+    <h2 data-t="sgH">وش آكل بداله؟</h2>
+    <p class="lead" data-t="sgLead"></p>
+    <div class="row"><button type="button" class="go" id="sgGo" data-t="sgGo">اقترح علي</button><span class="status" id="sgStatus" role="status" style="margin:0"></span></div>
+    <div class="sugs" id="sugs"></div>
+    <p class="note" data-t="sgNote"></p>
+  </div>
+</section>
+<svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
+
+<section class="band night page" id="ramadan">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2 data-t="ramH">يومك في رمضان</h2>
+    <p class="lead" data-t="ramLead"></p>
+    <div class="meals">
+      <div class="f panel"><label for="rIft" data-t="rIft">الفطور</label><textarea id="rIft" rows="2"></textarea><div class="tm"><label for="tIft" data-t="rTime">الوقت</label><input type="time" id="tIft" value="18:00"></div></div>
+      <div class="f panel"><label for="rMain" data-t="rMain">الأكل بعد الصلاة</label><textarea id="rMain" rows="2"></textarea><p class="note" style="margin:0" data-t="rMainN"></p></div>
+      <div class="f panel"><label for="rSuh" data-t="rSuh">السحور</label><textarea id="rSuh" rows="2"></textarea><div class="tm"><label for="tSuh" data-t="rTime">الوقت</label><input type="time" id="tSuh" value="04:00"></div></div>
+    </div>
+    <div class="row">
+      <button type="button" class="go" id="ramGo" data-t="ramGo">ارسم يومي</button>
+      <label class="chk"><input type="checkbox" id="rSplit" checked><span data-t="rSplit"></span></label>
+      <label class="chk"><input type="checkbox" id="rWalk" checked><span data-t="rWalk"></span></label>
+    </div>
+    <div class="status" id="ramStatus" role="status"></div>
+    <div class="fig" role="img" data-ta="ramAria"><svg id="ramChart"></svg></div>
+    <div class="legend" style="color:var(--nmute)">
+      <span><i style="background:#e0a26c"></i><span data-t="lgPlan">كله مرة وحدة</span></span>
+      <span><i style="background:#93b8d6"></i><span data-t="lgPlan2">مقسّم مع التراويح</span></span>
+      <span><i style="background:#ff7d8e;height:2px"></i><span data-t="lgLim">حد ١٨٠</span></span>
+    </div>
+    <div class="figs" id="ramFigs"></div>
+    <div class="warn"><span data-t="ramWarn"></span> <a href="https://www.mdcalc.com/calc/10522/international-diabetes-federation-diabetes-ramadan-alliance-idf-dar-fasting-risk-assessment" data-t="ramLink">حاسبة IDF-DAR</a></div>
+  </div>
+</section>
+
+<section class="band page" id="dates">
+  <div class="wrap cols">
+    <div>
+      <h2 data-t="giH">التمر السعودي: وش يرفع أكثر؟</h2>
+      <div class="scroll"><table id="gi"></table></div>
+      <p class="note"><span data-t="giN1"></span> <a href="https://pubmed.ncbi.nlm.nih.gov/27920411/" data-t="giSrc">دراسة جامعة القصيم ٢٠١٦</a>. <span data-t="giN2"></span></p>
+    </div>
+    <div>
+      <h2 data-t="mH">كيف نحسبها</h2>
+      <p data-t="m1"></p>
+      <p data-t="m2"></p>
+      <div class="warn" data-t="disc"></div>
+    </div>
+  </div>
+</section>
+<svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
