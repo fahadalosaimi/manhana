@@ -17,6 +17,7 @@ Live: https://manhana.netlify.app · Repo: https://github.com/fahadalosaimi/manh
 - `netlify.toml` — publish `.`, functions dir, security headers (CSP etc.), blocks `/research/*`.
 - `fonts/` — SaudiWeb Bold (الخط السعودي) and Alnaseeb (حرف النسيب), free from the Saudi Ministry
   of Culture (engage.moc.gov.sa/fonts). Body text uses IBM Plex Sans Arabic for readability.
+- `brand/index.html` — the visual identity board (logo, palette, type, voice, UI pieces).
 - `research/model.js` — older reference copy of the model (out of date: walking effect 0.02 here,
   0.01 in `index.html`). `research/ai.test.mjs` — tests for the function with the API mocked.
 

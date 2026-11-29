@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هوية منحنى</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a brand book from a Saudi studio: confident, warm, exact
+   IDEA a woven Sadu tent panel opened as a specimen sheet: bands of brown, honey and sand
+   PICTURE the logo lockup huge on a date-brown field, its four parts named beside it
+   COLOUR date brown dominant, sand ground, honey accent, sadu red and palm teal as working colours; night indigo for Ramadan
+   TYPE SaudiWeb Bold display, Alnaseeb accent, IBM Plex Sans Arabic body
+   LAYOUT laptop: full-bleed brown hero with lockup; then logo, palette, type, pattern, voice, UI bands; phone: stacked */
+@font-face{font-family:"SaudiWeb";src:url(../fonts/SaudiWeb-Bold.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alnaseeb";src:url(../fonts/Alnaseeb-Regular.otf) format("opentype");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#140e0a);--ink:light-dark(#21150d,#f5ede4);--mute:light-dark(#6d5b4c,#bba895);--line:light-dark(#e8d8c2,#3a2c21);--card:light-dark(#ffffff,#1c1410);
+--tamr:#5a2d13;--asal:#e5a92f;--raml:#f5e8d4;--sadu:#c0303f;--nakhl:#137a68;--lail:#0e1430}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"SaudiWeb","IBM Plex Sans Arabic",sans-serif;font-weight:700;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+h3{font-size:20px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.acc{font-family:"Alnaseeb","IBM Plex Sans Arabic",sans-serif}
+.strip{display:block;width:100%;height:26px}
+.hero{background:var(--tamr);color:var(--raml);position:relative;overflow:hidden}
+.lock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.lock .m{width:clamp(110px,16vw,200px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.lock .w{font:700 clamp(64px,11vw,150px)/.95 "SaudiWeb",sans-serif;color:var(--raml);margin:0}
+.lock .t{font:400 clamp(20px,2.6vw,32px)/1.3 "Alnaseeb",sans-serif;color:var(--asal);margin-top:10px}
+.hero .en{font:700 18px "SaudiWeb",sans-serif;letter-spacing:.06em;color:color-mix(in srgb,var(--raml) 70%,transparent);margin-top:18px}
+.anat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.anat div{border-top:2px solid color-mix(in srgb,var(--raml) 30%,transparent);padding-top:10px}
+.anat b{display:block;font:700 18px "SaudiWeb",sans-serif;color:var(--asal)}
+.anat span{font-size:15px;color:color-mix(in srgb,var(--raml) 82%,transparent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;padding:24px;min-height:190px;display:flex;align-items:center;justify-content:center;gap:14px;border:1px solid var(--line)}
+.tile svg{width:64px;height:64px}
+.tile .wm{font:700 46px/1 "SaudiWeb",sans-serif}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.icons{display:flex;align-items:end;gap:22px;flex-wrap:wrap}
+.icons svg{display:block}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.chip{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.chip i{display:block;height:120px}
+.chip div{padding:10px 12px}
+.chip b{display:block;font:700 18px "SaudiWeb",sans-serif}
+.chip code{font-size:14px;color:var(--mute)}
+.chip small{display:block;font-size:13px;color:var(--mute)}
+.type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.spec{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.spec .big{font:700 clamp(56px,8vw,104px)/1 "SaudiWeb",sans-serif;color:var(--tamr)}
+:root[data-theme=dark] .spec .big{color:var(--asal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .spec .big{color:var(--asal)}}
+.scale div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.scale code{font-size:13px;color:var(--mute);white-space:nowrap}
+.pat{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vrow div{padding:14px 16px}
+.vrow .no{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--sadu) 60%,transparent);border-inline-end:1px solid var(--line)}
+.vrow .yes{font-weight:600}
+.vrow small{display:block;font-size:12px;text-decoration:none;color:var(--mute);margin-bottom:4px;font-weight:400}
+.ui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--tamr);color:var(--raml);font-weight:600;border:0}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pill{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.stat b{display:block;font:700 40px/1.1 "SaudiWeb",sans-serif;color:var(--sadu)}
+.stat span,.stat small{font-size:14px;color:var(--mute)}
+.stat small{display:block}
+.night{background:linear-gradient(#0b1026,#141c3d);color:#f4efe4}
+.night .mute{color:#b8bfd9}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rules div{border-inline-start:4px solid var(--asal);padding:4px 14px}
+.sheen{transform-box:fill-box;animation:sheen 4.5s cubic-bezier(.45,.05,.3,1) infinite;mix-blend-mode:screen}
+@keyframes sheen{0%{transform:translateX(520%)}60%,100%{transform:translateX(-120%)}}
+.drift{animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translateX(-96px)}}
+.lock .m{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-3deg)}}
+@media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.anat{grid-template-columns:repeat(2,minmax(0,1fr))}.ui,.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid3,.type,.voice{grid-template-columns:minmax(0,1fr)}.lock{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{grid-template-columns:minmax(0,1fr)}.vrow .no{border-inline-end:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#5a2d13"/>
+    <rect x="8" y="34" width="48" height="11" rx="3" fill="#f5e8d4" opacity=".16"/>
+    <path d="M9 44C20 44 22 16 33 16S45 42 55 37" fill="none" stroke="#e5a92f" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="16" r="5" fill="#fff3d6"/>
+    <polygon points="10,58 14,52 18,58" fill="#e5a92f"/><polygon points="18,58 22,52 26,58" fill="#c0303f"/><polygon points="26,58 30,52 34,58" fill="#e5a92f"/><polygon points="34,58 38,52 42,58" fill="#c0303f"/><polygon points="42,58 46,52 50,58" fill="#e5a92f"/>
+  </symbol>
+  <symbol id="markMono" viewBox="0 0 64 64">
+    <rect x="8" y="34" width="48" height="11" rx="3" fill="currentColor" opacity=".18"/>
+    <path d="M9 44C20 44 22 16 33 16S45 42 55 37" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="16" r="5" fill="currentColor"/>
+    <polygon points="10,58 14,52 18,58 22,52 26,58 30,52 34,58 38,52 42,58 46,52 50,58" fill="currentColor"/>
+  </symbol>
+  <pattern id="sadu" width="48" height="26" patternUnits="userSpaceOnUse">
+    <rect width="48" height="26" fill="#5a2d13"/>
+    <polygon points="0,26 12,9 24,26" fill="#e5a92f"/><polygon points="24,26 36,9 48,26" fill="#f5e8d4"/>
+    <polygon points="6,26 12,17 18,26" fill="#5a2d13"/><polygon points="30,26 36,17 42,26" fill="#c0303f"/>
+    <polygon points="12,0 18,6 12,12 6,6" fill="#f5e8d4"/><polygon points="36,0 42,6 36,12 30,6" fill="#e5a92f"/>
+    <circle cx="24" cy="6" r="1.6" fill="#e5a92f"/>
+  </pattern>
+  <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="lock">
+      <svg class="m" viewBox="0 0 64 64" role="img" aria-label="شعار منحنى"><use href="#mark"/></svg>
+      <div>
+        <p class="w">منحنى</p>
+        <p class="t">كل لقمة لها منحنى</p>
+        <p class="en">MANHANA · EVERY BITE HAS A CURVE</p>
+      </div>
+    </div>
+    <div class="anat">
+      <div><b>البلاطة البنية</b><span>لون التمر والأرض. الثبات اللي يرجع له السكر.</span></div>
+      <div><b>المنحنى العسلي</b><span>سكر الدم بعد الأكل: يطلع، يوصل للقمة، وينزل.</span></div>
+      <div><b>نقطة القمة</b><span>أعلى قراءة، الرقم اللي المستخدم يبي ينزّله.</span></div>
+      <div><b>مثلثات السدو</b><span>نسيج البادية تحت كل شي. الهوية السعودية بدون كلام.</span></div>
+    </div>
+  </div>
+</header>
+<svg class="strip" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/><rect class="sheen" width="18%" height="26" fill="url(#gl)"/></svg>
+
+<section class="band">
+  <div class="wrap">
+    <h2>الشعار في كل مكان</h2>
+    <p class="mute">الشعار والاسم يمشون مع بعض. اترك حولهم مسافة بعرض نقطة القمة على الأقل، ولا تمد الشعار ولا تلوّنه بغير ألوانه.</p>
+    <div class="grid3">
+      <div><div class="tile" style="background:var(--raml)"><svg><use href="#mark"/></svg><span class="wm" style="color:var(--tamr)">منحنى</span></div><p class="cap">الأساسي، على رمل</p></div>
+      <div><div class="tile" style="background:var(--lail);border-color:var(--lail)"><svg><use href="#mark"/></svg><span class="wm" style="color:var(--raml)">منحنى</span></div><p class="cap">على ليل رمضان</p></div>
+      <div><div class="tile" style="background:var(--asal);border-color:var(--asal);color:var(--tamr)"><svg><use href="#markMono"/></svg><span class="wm">منحنى</span></div><p class="cap">لون واحد، للطباعة والختم</p></div>
+    </div>
+    <h3 style="margin-top:28px">أيقونة التطبيق</h3>
+    <div class="icons">
+      <svg width="128" height="128"><use href="#mark"/></svg>
+      <svg width="64" height="64"><use href="#mark"/></svg>
+      <svg width="40" height="40"><use href="#mark"/></svg>
+      <svg width="24" height="24"><use href="#mark"/></svg>
+    </div>
+    <p class="cap">١٢٨ · ٦٤ · ٤٠ · ٢٤ بكسل. تحت ٢٤ بكسل استخدم المنحنى بلون واحد.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--raml);color:#21150d">
+  <div class="wrap">
+    <h2>ألوان من النخلة والسدو</h2>
+    <p style="color:#6d5b4c">كل لون له اسم من بيئتنا ودور ثابت في الواجهة.</p>
+    <div class="sw" id="sw"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>الخطوط</h2>
+    <div class="type">
+      <div class="spec">
+        <div class="big">وش أكلت؟</div>
+        <p class="mute" style="margin-top:12px">SaudiWeb Bold · العناوين، الأرقام الكبيرة، الشعار</p>
+        <p class="acc" style="font-size:28px;margin:18px 0 4px;color:var(--asal)">كل لقمة لها منحنى</p>
+        <p class="mute">Alnaseeb · الشعار اللفظي واللمسات القصيرة فقط</p>
+        <p style="margin-top:18px">اكتب أي أكل أو شرب، كبسة أو شاورما أو حلا، ونرسم لك منحنى السكر المتوقع في الأربع ساعات الجاية.</p>
+        <p class="mute">IBM Plex Sans Arabic · النصوص الطويلة والأزرار، لأنه أوضح لكبار السن</p>
+      </div>
+      <div class="spec scale">
+        <h3>السلّم</h3>
+        <div><span style="font:700 52px/1 SaudiWeb">٢٧٦</span><code>رقم النتيجة · ٥٢</code></div>
+        <div><span style="font:700 40px/1.1 SaudiWeb">عنوان</span><code>العنوان الرئيسي · ٤٠–٥٤</code></div>
+        <div><span style="font:700 28px/1.2 SaudiWeb">عنوان قسم</span><code>القسم · ٢٨–٣٢</code></div>
+        <div><span style="font-size:17px">نص عادي يقرا بسهولة</span><code>النص · ١٧</code></div>
+        <div><span style="font-size:14px" class="mute">ملاحظة صغيرة</span><code>الملاحظة · ١٤</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>النقشة</h2>
+    <p class="mute">شريط السدو يفصل بين الأقسام، وتعبره لمعة عسل ونجوم صغيرة. ما يجي تحت نص أبدًا.</p>
+    <div class="pat"><svg class="strip" style="height:78px" aria-hidden="true"><rect class="drift" width="200%" height="78" fill="url(#sadu)" transform="scale(1)"/><rect class="sheen" width="18%" height="78" fill="url(#gl)"/></svg></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>كيف نتكلم</h2>
+    <p class="mute">لهجة سعودية بيضاء: قريبة، واضحة، ومحترمة. نكلّم الكبير والصغير بنفس الوضوح.</p>
+    <div class="voice">
+      <div class="vrow"><div class="no"><small>بدل</small>يرجى إدخال الوجبة للبدء في المعالجة</div><div class="yes"><small>نقول</small>اكتب وش أكلت ونحسبها لك</div></div>
+      <div class="vrow"><div class="no"><small>بدل</small>تمت عملية التحليل بنجاح</div><div class="yes"><small>نقول</small>تم، هذا منحنى سكرك المتوقع</div></div>
+      <div class="vrow"><div class="no"><small>بدل</small>حدث خطأ غير متوقع</div><div class="yes"><small>نقول</small>ما اشتغل، جرّب مرة ثانية</div></div>
+      <div class="vrow"><div class="no"><small>بدل</small>ننصح بتقليل الكربوهيدرات</div><div class="yes"><small>نقول</small>نص الكمية ينزّل سكرك ٣٠</div></div>
+    </div>
+    <div class="rules" style="margin-top:22px">
+      <div><h3>نقول الرقم</h3><p class="mute">كل نصيحة معها كم بتفرق. ما نقول «أفضل» بدون رقم.</p></div>
+      <div><h3>ما نخوّف</h3><p class="mute">الأحمر للتنبيه بس، مو للعقاب. نقترح ونحسب، والقرار للشخص.</p></div>
+      <div><h3>ما نعالج</h3><p class="mute">ما نعطي جرعات. أي قرار علاجي، خصوصًا الصيام، مع الطبيب.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band night">
+  <div class="wrap">
+    <h2>قطع الواجهة</h2>
+    <p class="mute">نفس الهوية في الأزرار والبطاقات، وفي قسم رمضان تلبس ليلها.</p>
+    <div class="ui" style="margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button">احسب</button><button class="btn alt" type="button" style="background:#151d42;color:#f4efe4;border-color:#2a3360">قلها بصوتك</button><span class="pill" style="background:#151d42;border-color:#2a3360">شاورما وبيبسي</span></div>
+      <div class="stat" style="background:#151d42;border-color:#2a3360"><span style="color:#b8bfd9">أعلى ما يوصل</span><b style="color:#ff7d8e">٢٤٧</b><small style="color:#b8bfd9">بعد ٨٠ دقيقة · ٦٥ غ نشويات</small></div>
+      <div class="stat" style="background:#151d42;border-color:#2a3360"><span style="color:#b8bfd9">لو غيّرت</span><b style="color:#5fd6be">١٨٦</b><small style="color:#b8bfd9">أقل بـ ٦١</small></div>
+    </div>
+  </div>
+</section>
+<svg class="strip" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/><rect class="sheen" width="18%" height="26" fill="url(#gl)"/></svg>
+
+<script>
+{
+const SW=[{n:'تمر',h:'#5a2d13',r:'اللون الأساسي، الشعار والأزرار',fg:'#f5e8d4'},{n:'عسل',h:'#e5a92f',r:'اللمعة، المنحنى، الأفضل',fg:'#21150d'},{n:'رمل',h:'#f5e8d4',r:'الخلفيات والمساحات',fg:'#21150d'},{n:'سدو',h:'#c0303f',r:'تنبيه فوق ١٨٠ فقط',fg:'#fff'},{n:'نخل',h:'#137a68',r:'منحناك، والنتائج الطيبة',fg:'#fff'},{n:'ليل',h:'#0e1430',r:'رمضان والوضع الداكن',fg:'#f4efe4'}];
+document.getElementById('sw').innerHTML=SW.map(c=>`<div class="chip"><i style="background:${c.h}"></i><div><b>${c.n}</b><code>${c.h}</code><small>${c.r}</small></div></div>`).join('');
+}
+</script>
+</body>
+</html>
