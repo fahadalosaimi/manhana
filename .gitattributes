@@ -1,0 +1,9 @@
+# Store and check out text files with LF on every OS (Netlify builds on Linux).
+* text=auto eol=lf
+
+# Binary assets: never touch line endings or diff them as text.
+*.woff2 binary
+*.otf   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary
