@@ -1,13 +1,7 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
-
-# Keep research and tests out of the public site
-[[redirects]]
-  from = "/research/*"
-  to = "/404"
-  status = 404
-  force = true
+# Only public/ is served; tests, docs and the function source stay out of the site.
 
 [[headers]]
   for = "/*"
