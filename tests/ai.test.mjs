@@ -66,6 +66,16 @@ reply = '{"suggestions":[{"title":"امش","why":"يفيد","kind":"magic","walk
   assert.ok(lastBody.messages[0].content.includes("Health profile: t2d"));
 }
 
+// suggest came back empty on the live site: Haiku 5.5 thinks by default, thinking used ~1240 of the
+// 1400 max_tokens and the JSON was cut off. Thinking must be off and suggest must have room for 5 meals.
+{
+  await call({ task: "suggest", items: [{ name: "كبسة", qty: "صحن", carbs: 65, gi: 68 }], profile: "t2d" }, "g");
+  assert.deepEqual(lastBody.thinking, { type: "disabled" });
+  assert.ok(lastBody.max_tokens >= 3000, "suggest max_tokens " + lastBody.max_tokens);
+  await call({ task: "parse", text: "مطبق" }, "g");
+  assert.deepEqual(lastBody.thinking, { type: "disabled" });
+}
+
 // rate limit per visitor
 reply = '{"items":[]}';
 {

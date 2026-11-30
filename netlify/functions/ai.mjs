@@ -109,7 +109,10 @@ export default async (req, context) => {
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: input.task === "parse" ? 700 : 1400,
+        // Haiku 5.5 thinks by default and thinking counts against max_tokens: with it on, suggest spent
+        // ~1240 of 1400 tokens thinking and the JSON was cut off. These are short JSON tasks; no thinking.
+        max_tokens: input.task === "parse" ? 700 : 3000,
+        thinking: { type: "disabled" },
         system: SYSTEM,
         messages: [{ role: "user", content: PROMPTS[input.task](input.args) }],
       }),
