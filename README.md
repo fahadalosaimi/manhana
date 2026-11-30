@@ -1,14 +1,14 @@
-# منحنى · Manhana
+# منحنى · Manhana [![tests](https://github.com/fahadalosaimi/manhana/actions/workflows/test.yml/badge.svg)](https://github.com/fahadalosaimi/manhana/actions/workflows/test.yml)
 
-**كل لقمة لها منحنى** · Every bite has a curve
+**[English](README.en.md)** · **كل لقمة لها منحنى**
+
+![تكتب الوجبة بلهجتك، والمنحنى يرسم نفسه وينعاد حسابه](docs/screens/demo.gif)
 
 محاكي تعليمي لسكر الدم بعد الأكل، مصمم للمستخدم السعودي. تكتب أكلك بلهجتك أو تقوله بصوتك، ويرسم لك منحنى السكر المتوقع خلال ٤ ساعات، ويوريك وش يصير لو غيّرت الكمية أو مشيت بعد الأكل. وفيه وضع لرمضان يرسم يوم صيام كامل.
 
 الموقع: **https://manhana.netlify.app** · مشروع مقدم لهاكاثون نُمكّن للذكاء الاصطناعي ٢٠٢٦.
 
 > **تنبيه:** منحنى أداة تعليمية تقريبية، مو بديل عن الطبيب. ما يحسب الأدوية ولا الإنسولين، وما يحسب هبوط السكر، وما يعطي أي جرعات. أي قرار علاجي، خصوصًا الصيام، يكون مع طبيبك.
-
-*English summary at the end.*
 
 ## صور
 
@@ -39,42 +39,50 @@
 
 ### امتصاص الأكل (حجرتين)
 
-كل أكلة تدخل بمقدار «جلوكوز فعّال» = النشويات × المؤشر السكري ÷ ١٠٠، وينضاف للحجرة الأولى وقت الأكل:
+كل أكلة $i$ تدخل بمقدار «جلوكوز فعّال» (ملغ)، ينضاف للحجرة الأولى $Q_1$ وقت الأكل:
 
 $$
-q = \sum_{\text{items}} 1000 \cdot \text{carbs}_\text{g} \cdot \frac{\text{GI}}{100} \quad [\text{mg}]
+q = \sum_i 1000 \cdot c_i \cdot \frac{GI_i}{100}
 $$
+
+$c_i$ النشويات بالغرام، و $GI_i$ المؤشر السكري. بعدها يمشي الأكل بين حجرتين ويوصل الدم بمعدل $R_a$:
 
 $$
 \frac{dQ_1}{dt} = -\frac{Q_1}{t_{max}}, \qquad
-\frac{dQ_2}{dt} = \frac{Q_1}{t_{max}} - \frac{Q_2}{t_{max}}, \qquad
+\frac{dQ_2}{dt} = \frac{Q_1 - Q_2}{t_{max}}, \qquad
 R_a = A_G \,\frac{Q_2}{t_{max}}
 $$
 
-بحيث $t_{max} = 40$ دقيقة و $A_G = 0.9$ (نسبة اللي يوصل الدم). شكل النموذج من Hovorka وزملائه (2004).
+بحيث $t_{max} = 40$ دقيقة، و $A_G = 0.9$ نسبة اللي يوصل الدم. شكل النموذج من Hovorka وزملائه (2004).
 
-### السكر والإنسولين (نموذج Bergman المصغّر)
-
-$$
-\frac{dG}{dt} = -\big(S_G + 0.01\,E + X\big)\,G + S_G\,G_b + \frac{R_a}{V}, \qquad V = 1.6\ \text{dL/kg} \times \text{الوزن}
-$$
+### السكر والإنسولين
 
 $$
-\frac{dX}{dt} = -p_2\,X + p_2\,S_I\,(I - I_b), \qquad
-\frac{dI}{dt} = -n\,(I - I_b) + \beta\,\max(G - G_b,\, 0)
+\frac{dG}{dt} = -\left(S_G + 0.01\,E + X\right) G + S_G\,G_b + \frac{R_a}{V}, \qquad V = 1.6\,W
 $$
 
-- $G$ سكر الدم (ملغ/دل)، و $X$ أثر الإنسولين، و $I$ الإنسولين.
-- الإنسولين يرتفع لما يرتفع السكر فوق الصائم ($\beta$)، وهذي أبسط صورة لإفراز البنكرياس.
+$$
+\frac{dX}{dt} = -p_2\,X + p_2\,S_I\,(I - I_b)
+$$
+
+$$
+\frac{dI}{dt} = -n\,(I - I_b) + \beta\,\max(G - G_b,\ 0)
+$$
+
+- $G$ سكر الدم (ملغ/دل)، و $G_b$ الصائم، و $X$ أثر الإنسولين، و $I$ الإنسولين، و $E$ أثر المشي (تحت).
+- $V$ حجم توزع الجلوكوز بالديسيلتر، و $W$ الوزن بالكيلو (الافتراضي ٧٠).
+- معادلتي $G$ و $X$ هي نموذج Bergman المصغّر نفسه.
+- **معادلة $I$ نسخة معدّلة ومبسطة، مو نموذج Bergman الأصلي.** في الأصل، الإفراز يكبر مع الوقت ($\gamma\,(G - h)^{+}\,t$). هنا الإنسولين يرتفع بنسبة ثابتة $\beta$ من ارتفاع السكر فوق الصائم، ويرجع لقيمته الصائمة $I_b$. هذي الصيغة أبسط، وكفت لضبط الملفات الثلاث على حدود اختبار تحمل الجلوكوز.
 - الحل بطريقة أويلر بخطوة نص دقيقة، والنقاط كل دقيقة.
 
 ### المشي
 
 $$
-\frac{dE}{dt} = \frac{u - E}{\tau}, \qquad \tau = 8\ \text{دقائق وقت المشي (يرتفع)}، \quad 30\ \text{بعده (ينزل)}
+\frac{dE}{dt} = \frac{u - E}{\tau}, \qquad
+\tau = \begin{cases} 8 & u > E \\ 30 & u \le E \end{cases}
 $$
 
-$u = 1$ وقت المشي بعد الأكل، و $u = 0.6$ لمشي التراويح، وصفر غير كذا. المشي يزيد فعالية الجلوكوز بـ $0.01\,E$.
+$u$ شدة المشي: ١ وقت المشي بعد الأكل، و٠٫٦ لمشي التراويح، وصفر غير كذا. يعني الأثر يرتفع خلال حوالي ٨ دقائق من بداية المشي، وينزل خلال حوالي ٣٠ دقيقة بعده. المشي يزيد فعالية الجلوكوز بمقدار $0.01\,E$.
 
 ### الملفات
 
@@ -91,15 +99,16 @@ $u = 1$ وقت المشي بعد الأكل، و $u = 0.6$ لمشي التراو
 من قراءات جهاز السكر بعد وجبة (صايم، ٣٠، ٦٠، ١٢٠، ١٨٠ دقيقة)، النموذج يجرب $21 \times 21$ تركيبة من مضاعفات حساسية الإنسولين وإفرازه:
 
 $$
-m_1, m_2 \in \{\, 0.25 \cdot 16^{\,i/20} : i = 0..20 \,\} \quad (\text{من } 0.25\times \text{ إلى } 4\times)
+m_1,\ m_2 \in \left\{\, 0.25 \cdot 16^{\,i/20} \ :\ i = 0, 1, \dots, 20 \,\right\}
 $$
 
-مع السكر الصائم من القراءة أو من الملف، ويختار الأقل في متوسط الفرق المطلق. البحث يشمل نقطة البداية، فالنتيجة ما تكون أسوأ من المنحنى بدون معايرة أبد.
+يعني من ربع القيمة لأربعة أضعافها. $m_1$ يضرب حساسية الإنسولين $S_I$، و $m_2$ يضرب الإفراز $\beta$. ويجرب السكر الصائم من القراءة ومن الملف، ويختار الأقل في متوسط الفرق المطلق عن القراءات. البحث يشمل نقطة البداية، فالنتيجة ما تكون أسوأ من المنحنى بدون معايرة أبد.
 
 ## حدود النموذج
 
 بصراحة، هذا اللي ما يسويه:
 
+- **ما تم التحقق منه على قراءات حقيقية من جهاز قياس مستمر (CGM).** الضبط الوحيد هو قراءة الساعتين في اختبار تحمل الجلوكوز (٧٥ غ) للملفات الثلاث. شكل المنحنى بعد الوجبات العادية، ووقت القمة، والنزول، ما انقارن بقياسات ناس حقيقيين.
 - **ما يحسب الأدوية ولا الإنسولين المحقون.** فما يقدر يتوقع **هبوط السكر**، وهو الخطر الأهم وقت الصيام لمن ياخذ بعض أدوية السكر أو الإنسولين.
 - **المعايرة ما تفصل بين حساسية الإنسولين وإفرازه.** قراءات وجبة وحدة تكفي تضبط شكل منحناك، لكن تركيبات مختلفة من الاثنين تعطي نفس المنحنى تقريبًا. عشان كذا ما نعرض المضاعفات كأرقام طبية.
 - **الأكل يمثله رقمين بس:** النشويات والمؤشر السكري. الدهون والبروتين والألياف وترتيب الأكل وطريقة الطبخ تبطّئ الامتصاص، والنموذج ما يحسبها.
@@ -116,7 +125,7 @@ $$
 - حدود اختبار تحمل الجلوكوز (١٤٠ و٢٠٠): الجمعية الأمريكية للسكري، معايير التشخيص. https://diabetes.org/about-diabetes/diagnosis
 - المؤشر السكري للتمر (الأساس): AlGeffari MA, et al. *Glycemic indices, glycemic load and glycemic response for seventeen varieties of dates grown in Saudi Arabia.* Ann Saudi Med. 2016. https://pubmed.ncbi.nlm.nih.gov/27920411/
 - أصناف إماراتية (خلاص، فرض، لولو، دباس، بومعان): Alkaabi JM, et al. *Glycemic indices of five varieties of dates in healthy and diabetic subjects.* Nutr J. 2011;10:59. https://pubmed.ncbi.nlm.nih.gov/21619670/
-- البرحي: دراسة إماراتية ٢٠٠٢. https://www.researchgate.net/publication/11303354_Glycemic_index_of_3_varieties_of_dates
+- البرحي: Miller CJ, Dunn EV, Hashim IB. *Glycemic index of 3 varieties of dates.* Saudi Med J. 2002;23(5):536–8. https://pubmed.ncbi.nlm.nih.gov/12070575/
 - تقييم خطر الصيام (المرتبط في الصفحة): حاسبة IDF-DAR. https://www.mdcalc.com/calc/10522/international-diabetes-federation-diabetes-ramadan-alliance-idf-dar-fasting-risk-assessment
 
 ## التشغيل
@@ -154,9 +163,10 @@ Netlify يفحص الأسرار وقت البناء: إذا قيمة المفت�
 - مفتاح الـ API في متغيرات Netlify فقط، وما يوصل للمتصفح ولا للمستودع.
 - الخادم ما يقبل نص حر: المتصفح يرسل اسم مهمة (`parse` أو `suggest`) وبيانات محدودة الطول، والخادم يبني الطلب بنفسه.
 - الرد يمر على فحص شكل: ما يطلع من الخادم إلا JSON بالحقول المتوقعة، والأرقام محصورة في حدودها.
-- حد طلبات لكل زائر، ومهلة للاتصال، ورسائل خطأ بدون تفاصيل.
+- مهلة للاتصال، ورسائل خطأ بدون تفاصيل.
+- **حد الطلبات تقريبي:** ١٠ طلبات بالدقيقة لكل عنوان IP، محفوظة في ذاكرة الدالة. Netlify يشغّل أكثر من نسخة من الدالة، وكل نسخة لها ذاكرتها وتبدأ من الصفر لما تنعاد، فالحد الفعلي ممكن يكون أكبر. هذا يخفف الإساءة البسيطة بس.
 - رؤوس أمان في `netlify.toml` (Content-Security-Policy وغيرها). الصفحة ما تطلب أي شي من موقع ثاني: الخطوط والسكربتات والصور كلها من نفس الموقع، والـ CSP يمنع غير كذا.
-- يُنصح بوضع حد إنفاق شهري للمفتاح من لوحة Anthropic.
+- **الحماية الحقيقية من الفاتورة هي حد الإنفاق الشهري** في لوحة Anthropic. ضعه قبل ما تنشر بمفتاح فيه رصيد.
 
 ## الهيكل
 
@@ -174,6 +184,25 @@ tests/                      اختبارات الخادم والنموذج وا�
 docs/screens/               صور هذا الملف
 ```
 
+## الخطوات الجاية
+
+- **تطبيق ويب يشتغل بدون نت (PWA):** يتثبت على الشاشة الرئيسية، والنموذج والقاموس يشتغلون بدون اتصال. النموذج أصلًا يشتغل في المتصفح، فالباقي ملف manifest وservice worker.
+- **مزود ذكاء اصطناعي احتياطي:** إذا Claude ما رد أو خلص الرصيد، الخادم يجرب مزود ثاني بنفس المهام ونفس فحص الشكل، قبل ما يرجع للقاموس المحلي.
+- **الربط مع Health Connect (أندرويد) و Apple Health (آيفون):** تنسحب قراءات جهاز السكر أو الـ CGM للمعايرة بدل ما تنكتب باليد. هذا يحتاج تطبيق أصلي (أو غلاف مثل Capacitor)، لأن المتصفح ما يقدر يقرأ منها مباشرة، ويحتاج موافقة صريحة من المستخدم على كل نوع بيانات.
+
+## كيف انبنى
+
+انبنى بمساعدة **Claude** و**Claude Code** من Anthropic: الكتابة والمراجعة والاختبارات والقياس صارت في جلسات مع Claude Code، وكل تغيير دخل `main` عن طريق pull request فيه وش تغيّر وكيف انفحص. القرارات وكل دمج كانت بموافقة المطوّر.
+
+سجل التغييرات كامل: [الـ pull requests](https://github.com/fahadalosaimi/manhana/pulls?q=is%3Apr).
+
+## المطوّر
+
+**فهد العصيمي**، طالب علوم حاسب (مسار الذكاء الاصطناعي) في جامعة شقراء.
+
+- LinkedIn: https://www.linkedin.com/in/falosaimi
+- الإيميل: [fahadsosaimi2@gmail.com](mailto:fahadsosaimi2@gmail.com)
+
 ## الرخصة
 
 **الكود** تحت رخصة MIT، شوف [LICENSE](LICENSE).
@@ -182,11 +211,3 @@ docs/screens/               صور هذا الملف
 
 - **الخط السعودي (SaudiWeb Bold)** و**حرف النسيب (Alnaseeb)** من وزارة الثقافة السعودية، مجانية من منصة الخطوط: https://engage.moc.gov.sa/fonts. حقوقها للوزارة، والمنصة ما تنشر نص رخصة، فما تنتقل مع رخصة الكود. لو بتستخدمها في مشروعك، حمّلها من المنصة نفسها.
 - **IBM Plex Sans Arabic** و**Readex Pro** محفوظة في المستودع (أجزاء woff2 بنفس اللي يقدمه Google Fonts) تحت رخصة SIL Open Font License 1.1، ونص الرخصة جنبها: `public/fonts/OFL-IBMPlexSansArabic.txt` و`public/fonts/OFL-ReadexPro.txt`.
-
-## English summary
-
-Manhana is an educational blood-sugar simulator for Saudi users. You type or say a meal in Saudi dialect (or English); the page draws the expected glucose curve for four hours, shows "what if" changes, ranks swaps and tips (AI proposals are re-simulated and dropped if they do not lower the peak), calibrates to your meter readings, and has a 24-hour Ramadan mode.
-
-The model is a two-compartment gut absorption model (Hovorka et al. 2004) feeding the Bergman minimal model with glucose-driven insulin secretion; equations, parameters and sources are above. It is **not a medical device**: it does not include medicines or insulin, does not model hypoglycaemia, and one meal of readings cannot separate insulin sensitivity from secretion.
-
-Plain HTML, CSS and ES modules (no build step), a Netlify function for the AI, `npm test` with Node's test runner, no third-party requests. Code under MIT. The Saudi Ministry of Culture fonts (SaudiWeb, Alnaseeb) are excluded: they are free from the Ministry's font platform, which publishes no licence text. IBM Plex Sans Arabic and Readex Pro are under the SIL OFL 1.1 (texts in `public/fonts/`).
