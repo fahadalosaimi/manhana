@@ -122,14 +122,22 @@ export default async (req, context) => {
 
   const data = await r.json();
   const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
-  let parsed = null;
+  let parsed = null, parseError = null;
   try {
     const m = text.match(/\{[\s\S]*\}/);
     parsed = m ? JSON.parse(m[0]) : null;
-  } catch {
-    parsed = null;
+  } catch (e) {
+    parsed = null; parseError = String(e).slice(0, 200);
   }
-  return json({ data: shape(input.task, parsed) });
+  const out = { data: shape(input.task, parsed) };
+  // TEMPORARY diagnosis, deploy previews only (never production): why does suggest come back empty?
+  if (context?.deploy?.context && context.deploy.context !== "production") {
+    out.debug = { stop_reason: data.stop_reason, usage: data.usage, model: data.model, textLen: text.length, parseError,
+      keys: parsed && typeof parsed === "object" ? Object.keys(parsed) : null,
+      first: parsed?.suggestions?.[0] ? JSON.stringify(parsed.suggestions[0]).slice(0, 500) : null,
+      head: text.slice(0, 500), tail: text.slice(-300) };
+  }
+  return json(out);
 };
 
 export const config = { path: "/api/ai" };
