@@ -64,7 +64,8 @@
   </pattern>
 </defs></svg>
 
-<nav>
+<a class="skiplink" href="#main" data-t="skipMain">تخطَّ إلى المحتوى</a>
+<nav data-ta="navAria" aria-label="التنقل الرئيسي">
   <svg class="sadu" aria-hidden="true" style="height:10px"><rect class="drift" width="200%" height="10" fill="url(#sadu)"/></svg>
   <div class="navin">
     <a class="brand" href="#top" aria-label="منحنى">
@@ -101,12 +102,13 @@
     <p class="wm" id="spWord">منحنى</p>
     <p class="tg" id="spTag">كل لقمة لها منحنى</p>
   </div>
-  <button type="button" class="skip" id="spSkip">تخطي</button>
+  <button type="button" class="skip" id="spSkip" tabindex="-1">تخطي</button>
   <svg class="sp-strip b" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
 </div>
 <script>{let show=true;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
 <div id="prog" aria-hidden="true"></div>
-<div class="dots" id="dots" role="navigation" aria-label="الأقسام"></div>
+<div class="dots" id="dots" role="navigation" data-ta="dotsAria" aria-label="الأقسام"></div>
+<main id="main" tabindex="-1">
 <header class="band hero page" id="top">
   <div class="wrap" id="meal">
     <h1 data-t="h1">وش أكلت؟ نوريك وش بيسوي في سكرك</h1>
@@ -232,6 +234,7 @@
     </div>
   </div>
 </section>
+</main>
 <svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
 
 <script type="module" src="js/main.js"></script>

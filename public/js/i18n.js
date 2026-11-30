@@ -26,6 +26,7 @@ mH:'كيف نحسبها',m1:'نموذج يتبع الأكل من المعدة ل
 disc:'منحنى أداة تعليمية تقريبية، مو بديل عن الطبيب. ما يحسب الأدوية ولا الإنسولين، وما يحسب هبوط السكر، وما يعطي أي جرعات. أي قرار علاجي، خصوصًا الصيام، يكون مع طبيبك.',
 discShort:'للتعليم بس، مو بديل عن الطبيب. ما نحسب الأدوية ولا الإنسولين ولا هبوط السكر.',
 theme:{auto:'تلقائي',light:'فاتح',dark:'داكن'},
+skipMain:'تخطَّ إلى المحتوى',navAria:'التنقل الرئيسي',dotsAria:'الأقسام',thBar:'مقارنة',
 say:(o)=>`أعلى سكر بيوصل له تقريبًا ${o.peak}، بعد ${o.at} دقيقة من الأكل. ${o.above>0?`وبيقعد فوق المية وثمانين حوالي ${o.above} دقيقة.`:'وما بيتعدى المية وثمانين.'} ولو غيّرت مثل ما اخترت، أعلى رقم بينزل لـ ${o.alt}.`,
 ex:{meal:'فطرت ٥ تمرات سكري وحبة صامولي وفنجالين قهوة',ift:'٣ تمرات خلاص وكاسة ماء',main:'صحن شوربة وسمبوسة ٢ وصحن كبسة',suh:'صحن فول وخبز وكاسة لبن'}},
 en:{dir:'ltr',brand:'Manhana',tag:'Every bite has a curve',navMeal:'Your meal',navHow:'How it works',navRam:'Ramadan',dotSwap:'Swaps',dotTune:'Details',dotDates:'Dates',tipAfter:'after {m} min',h1:'What did you eat? See what it does to your sugar',lead:'Any food or drink: kabsa, shawarma, dessert, juice, dates… type it or say it the way you talk, and we draw what your blood sugar will do over the next four hours.',mealAria:'What did you eat',mic:'Say it',micStop:'Stop',go:'Calculate',listen:'Read it to me',listenStop:'Stop reading',chartAria:'Expected blood sugar curve',ramAria:'Blood sugar across a Ramadan day',
@@ -52,6 +53,7 @@ mH:'How we calculate',m1:'A two-compartment gut model with the Bergman minimal m
 disc:'Manhana is an educational approximation, not a substitute for your doctor. It does not account for medicines or insulin, does not model low blood sugar, and gives no doses. Any treatment decision, especially fasting, belongs with your doctor.',
 discShort:'For learning only, not a substitute for your doctor. Medicines, insulin and low blood sugar are not included.',
 theme:{auto:'Auto',light:'Light',dark:'Dark'},
+skipMain:'Skip to content',navAria:'Main',dotsAria:'Sections',thBar:'Comparison',
 say:(o)=>`Your blood sugar should peak at about ${o.peak}, ${o.at} minutes after eating. ${o.above>0?`It stays above 180 for about ${o.above} minutes.`:'It stays under 180.'} With the changes you chose, the peak drops to ${o.alt}.`,
 ex:{meal:'5 sukkari dates, a samoli roll and 2 cups of Arabic coffee',ift:'3 khalas dates and a glass of water',main:'a bowl of soup, 2 samosas and a plate of kabsa',suh:'a plate of foul, bread and a glass of laban'}}};
 export const S=()=>L[app.lang];
