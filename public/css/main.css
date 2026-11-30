@@ -13,6 +13,9 @@ html:root[data-mn-theme=dark]{color-scheme:dark;--bg:#120d0a;--ink:#f5ede4;--mut
 html,body{margin:0}
 html{scroll-padding-top:var(--navh,80px);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic","Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+/* Netlify injects a fixed "Powered by Netlify" badge (iframe, 64px tall incl. its gap) at the bottom right on the
+   free plan. On phones, leave that much room under the page so it never covers the last content or a button. */
+@media(max-width:600px){body{padding-bottom:64px}}
 body.big{zoom:1.15}
 .band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
