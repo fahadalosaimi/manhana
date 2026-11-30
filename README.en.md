@@ -41,48 +41,48 @@ Live: **https://manhana.netlify.app** · Built for the Nmakken AI Hackathon 2026
 
 Each food $i$ enters as an amount of "effective glucose" (mg), added to the first compartment $Q_1$ at meal time:
 
-$$
+```math
 q = \sum_i 1000 \cdot c_i \cdot \frac{GI_i}{100}
-$$
+```
 
 $c_i$ is the carbohydrate in grams and $GI_i$ the glycemic index. The food then moves between two compartments and reaches the blood at rate $R_a$:
 
-$$
+```math
 \frac{dQ_1}{dt} = -\frac{Q_1}{t_{max}}, \qquad
 \frac{dQ_2}{dt} = \frac{Q_1 - Q_2}{t_{max}}, \qquad
 R_a = A_G \,\frac{Q_2}{t_{max}}
-$$
+```
 
 with $t_{max} = 40$ minutes and $A_G = 0.9$, the fraction that reaches the blood. The form of this model follows Hovorka et al. (2004).
 
 ### Glucose and insulin
 
-$$
+```math
 \frac{dG}{dt} = -\left(S_G + 0.01\,E + X\right) G + S_G\,G_b + \frac{R_a}{V}, \qquad V = 1.6\,W
-$$
+```
 
-$$
+```math
 \frac{dX}{dt} = -p_2\,X + p_2\,S_I\,(I - I_b)
-$$
+```
 
-$$
+```math
 \frac{dI}{dt} = -n\,(I - I_b) + \beta\,\max(G - G_b,\ 0)
-$$
+```
 
 - $G$ is blood glucose (mg/dL), $G_b$ the fasting value, $X$ the insulin action, $I$ insulin, and $E$ the walking effect (below).
 - $V$ is the glucose distribution volume in decilitres and $W$ the body weight in kg (default 70).
 - The $G$ and $X$ equations are the Bergman minimal model itself.
-- **The $I$ equation is a modified, simplified version, not Bergman's original.** In the original, secretion grows with time ($\gamma\,(G - h)^{+}\,t$). Here insulin rises in fixed proportion $\beta$ to how far glucose is above fasting, and returns to its fasting value $I_b$. This form is simpler and was enough to tune the three profiles to the glucose tolerance test thresholds.
+- **The $I$ equation is a modified, simplified version, not Bergman's original.** In the original, secretion grows with time ($`\gamma (G - h)^{+} t`$). Here insulin rises in fixed proportion $\beta$ to how far glucose is above fasting, and returns to its fasting value $I_b$. This form is simpler and was enough to tune the three profiles to the glucose tolerance test thresholds.
 - Solved with Euler's method at a half-minute step, with a point every minute.
 
 ### Walking
 
-$$
+```math
 \frac{dE}{dt} = \frac{u - E}{\tau}, \qquad
 \tau = \begin{cases} 8 & u > E \\ 30 & u \le E \end{cases}
-$$
+```
 
-$u$ is the walking intensity: 1 while walking after a meal, 0.6 for walking during taraweeh, and zero otherwise. So the effect builds up over about 8 minutes from the start of the walk and fades over about 30 minutes after it. Walking adds $0.01\,E$ to glucose effectiveness.
+$u$ is the walking intensity: 1 while walking after a meal, 0.6 for walking during taraweeh, and zero otherwise. So the effect builds up over about 8 minutes from the start of the walk and fades over about 30 minutes after it. Walking adds $`0.01 E`$ to glucose effectiveness.
 
 ### Profiles
 
@@ -98,9 +98,9 @@ Tuned at 70 kg so that the 2-hour value after 75 g of glucose falls in its diagn
 
 From glucose-meter readings after one meal (fasting, 30, 60, 120, 180 minutes), the model tries $21 \times 21$ combinations of multipliers for insulin sensitivity and secretion:
 
-$$
+```math
 m_1,\ m_2 \in \left\{\, 0.25 \cdot 16^{\,i/20} \ :\ i = 0, 1, \dots, 20 \,\right\}
-$$
+```
 
 That is, from a quarter of the value to four times it. $m_1$ multiplies insulin sensitivity $S_I$ and $m_2$ multiplies secretion $\beta$. It also tries the fasting glucose from the reading and from the profile, and keeps the combination with the lowest mean absolute difference from the readings. The search includes the starting point, so the result is never worse than the uncalibrated curve.
 
