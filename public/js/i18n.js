@@ -58,5 +58,7 @@ say:(o)=>`Your blood sugar should peak at about ${o.peak}, ${o.at} minutes after
 ex:{meal:'5 sukkari dates, a samoli roll and 2 cups of Arabic coffee',ift:'3 khalas dates and a glass of water',main:'a bowl of soup, 2 samosas and a plate of kabsa',suh:'a plate of foul, bread and a glass of laban'}}};
 export const S=()=>L[app.lang];
 export const tr=(k,v={})=>String(S()[k]).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
-export const num=n=>Math.round(n).toLocaleString(app.lang==='ar'?'ar-SA':'en-US');
+// One formatter per language: toLocaleString builds a new one on every call (hundreds per frame during count-ups).
+const NF={};
+export const num=n=>{const l=app.lang==='ar'?'ar-SA':'en-US';return(NF[l]||=new Intl.NumberFormat(l)).format(Math.round(n))};
 export const rtl=()=>app.lang==='ar';

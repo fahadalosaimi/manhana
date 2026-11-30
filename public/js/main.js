@@ -39,9 +39,11 @@ $('wt').value=app.weight;
 $('wt').addEventListener('change',()=>{const w=Math.round(+$('wt').value);if(!(w>=30&&w<=200)){$('wt').value=app.weight;return}app.weight=w;try{localStorage.setItem('mn-wt',w)}catch(e){}app.fitted=null;showFit();$('fitNote').textContent=S().calEx;app.altOverride=null;app.sugs=localSugs();renderSugs();drawMain();drawRam()});
 $('profiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;app.profile=b.dataset.p;try{localStorage.setItem('mn-profile',app.profile)}catch(err){}for(const x of $('profiles').children)x.setAttribute('aria-pressed',x.dataset.p===app.profile);app.fitted=null;showFit();$('fitNote').textContent=S().calEx;drawMain();drawRam()});
 if(document.body.classList.contains('big')){$('bFont').setAttribute('aria-pressed','true');$('bFont').textContent='أ−'}
-const roM=new ResizeObserver(()=>{app.animate=false;withMode('static',drawMain);app.animate=true});
+// redraw a chart only when its size really changed (the first callback fires at the size it was just drawn at)
+const sameSize=svg=>svg._sc&&svg._sc.W===svg.clientWidth&&svg._sc.H===svg.clientHeight;
+const roM=new ResizeObserver(()=>{if(sameSize($('chart')))return;app.animate=false;withMode('static',drawMain);app.animate=true});
 roM.observe($('chart'));
-const roR=new ResizeObserver(()=>{app.animate=false;withMode('static',drawRam);drawSky();app.animate=true});
+const roR=new ResizeObserver(()=>{drawSky();if(sameSize($('ramChart')))return;app.animate=false;withMode('static',drawRam);app.animate=true});
 roR.observe($('ramChart'));
 applyLang();
 attachHover($('chart'),t=>t?tr('tipAfter',{m:num(t)}):S().eat);
