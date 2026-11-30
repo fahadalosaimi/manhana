@@ -25,6 +25,7 @@ p{margin:0 0 10px}
 a{color:var(--date)}
 .lead{color:var(--mute);max-width:64ch;font-size:18px}
 .note{font-size:15px;color:var(--mute)}
+.medic{margin:16px 0 0;padding-inline-start:10px;border-inline-start:3px solid var(--line)}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--date) 60%,transparent);outline-offset:2px}
 button{font:600 16px "IBM Plex Sans Arabic","Readex Pro",sans-serif;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
 button:active{transform:scale(.97)}
