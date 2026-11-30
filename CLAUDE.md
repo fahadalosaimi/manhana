@@ -81,10 +81,14 @@ replays on nav-logo click.
 
 ## Open work (in order)
 
-1. README: screenshots, licence, the equations.
-2. Demo script and pitch; testing with 3+ real people of different ages.
-3. Small: the Ramadan status line says "Done" even when the meals were read by the local
-   dictionary (`ramGo` handler in `js/main.js`); use `parseStatus` like the main meal does.
+1. After the owner adds Anthropic credit: test `parse` and `suggest` on the live site with five
+   different meals in Saudi dialect and report the results.
+2. Then re-record the two demo GIFs so they show the AI reading the meal (status «تم، هذا منحنى
+   سكرك المتوقع.» / "Done…", not the dictionary message the current `docs/screens/demo.gif`
+   shows): an Arabic one for `README.md` and an English one for `README.en.md`.
+3. Demo script and pitch; testing with 3+ real people of different ages (owner's phone checklist).
+
+Done: README with equations, sources, limits and licence (#4); Ramadan status line (#3).
 
 ## Deploy notes
 
