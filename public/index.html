@@ -105,7 +105,11 @@
   <button type="button" class="skip" id="spSkip" tabindex="-1">تخطي</button>
   <svg class="sp-strip b" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
 </div>
-<script>{let show=true;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
+<script>{let show=true;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}const sp=document.getElementById('splash');
+if(!show)sp.remove();else{document.documentElement.classList.add('splashing');
+// skip works from the first frame, before the modules load; intro.js takes over (window.__mnIntro) once it starts
+const skip=()=>{if(window.__mnIntro||!sp.isConnected)return;try{sessionStorage.setItem('mn-intro','1')}catch(e){}sp.remove();document.documentElement.classList.remove('splashing')};
+sp.addEventListener('click',skip);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')skip()})}}</script>
 <div id="prog" aria-hidden="true"></div>
 <div class="dots" id="dots" role="navigation" data-ta="dotsAria" aria-label="الأقسام"></div>
 <main id="main" tabindex="-1">

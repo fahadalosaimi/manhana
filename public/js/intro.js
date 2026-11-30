@@ -5,11 +5,14 @@ import { S } from './i18n.js';
 import { withMode } from './chart.js';
 import { drawMain } from './meal.js';
 
+// The whole choreography runs at this speed: K=.5 plays it in about half the time (page visible at ~2 s), same look.
+const K=.5;
 export const playIntro=(onDone)=>{const sp=$('splash');if(!sp||!sp.animate){onDone&&onDone();return}
+  window.__mnIntro=true; // the inline skip handler in index.html hands over to this one
   const ar=app.lang==='ar';$('spWord').textContent=S().brand;$('spTag').textContent=S().tag;$('spSkip').textContent=ar?'تخطي':'Skip';$('spWord').style.clipPath=ar?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
   const W=innerWidth,H=innerHeight;let g='';for(let i=0;i<5;i++){const y=H*(.55+i*.09),a=H*(.18+i*.05);g+=`<path class="ct" d="M${-40} ${y}C${W*.25} ${y} ${W*.35} ${y-a} ${W*.5} ${y-a}S${W*.75} ${y-a*.1} ${W+40} ${y-a*.25}" fill="none" stroke="#e5a92f" stroke-opacity="${.10-i*.015}" stroke-width="${2-i*.25}"/>`}$('spCont').innerHTML=g;
   const sp1=$('spSparks');sp1.innerHTML=Array.from({length:8},(_,i)=>`<path d="M33 12Q33 16 37 16Q33 16 33 20Q33 16 29 16Q33 16 33 12Z" fill="#ffe7a8" opacity="0"/>`).join('');
-  const E='cubic-bezier(.2,.8,.2,1)',run=[];const A=(el,k,o)=>{const a=el.animate(k,{fill:'both',easing:E,...o});run.push(a);return a};
+  const E='cubic-bezier(.2,.8,.2,1)',run=[];const A=(el,k,o)=>{const a=el.animate(k,{fill:'both',easing:E,...o,duration:o.duration*K,delay:(o.delay||0)*K});run.push(a);return a};
   for(const p of $('spCont').querySelectorAll('.ct')){const L=p.getTotalLength();A(p,[{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:2200,delay:100})}
   A(sp.querySelector('.sp-strip.t rect'),[{transform:'translateX(-40%)'},{transform:'translateX(0)'}],{duration:2600,easing:'linear'});
   A(sp.querySelector('.sp-strip.b rect'),[{transform:'translateX(0)'},{transform:'translateX(-40%)'}],{duration:2600,easing:'linear'});
@@ -23,22 +26,23 @@ export const playIntro=(onDone)=>{const sp=$('splash');if(!sp||!sp.animate){onDo
   A($('spSheen'),[{transform:'translateX(0)',opacity:1},{transform:'translateX(110px)',opacity:1}],{duration:750,delay:1500,easing:'cubic-bezier(.45,.05,.3,1)'});
   A($('spWord'),[{clipPath:$('spWord').style.clipPath,transform:'translateY(10px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:800,delay:1400});
   A($('spTag'),[{opacity:0,transform:'translateY(10px)',letterSpacing:'.2em'},{opacity:1,transform:'none',letterSpacing:'0em'}],{duration:700,delay:1900});
-  let ended=false;const finish=()=>{if(ended)return;ended=true;sp.style.pointerEvents='none';setTimeout(()=>{sp.style.display='none';document.documentElement.classList.remove('splashing')},1200);try{sessionStorage.setItem('mn-intro','1')}catch(e){}
+  let ended=false;const finish=()=>{if(ended)return;ended=true;sp.style.pointerEvents='none';setTimeout(()=>{sp.style.display='none';document.documentElement.classList.remove('splashing')},1200*K);try{sessionStorage.setItem('mn-intro','1')}catch(e){}
     const logo=$('spLogo'),nav=document.querySelector('.brand .mark'),a=logo.getBoundingClientRect(),b=nav.getBoundingClientRect();
     const k=(b.width/(a.width*64/84)),dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
     for(const x of run)x.finish();
-    logo.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
-    for(const el of [$('spWord'),$('spTag'),$('spSkip'),$('spCont')])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
-    sp.querySelector('.sp-strip.t').animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:500,fill:'forwards',easing:E});
-    sp.querySelector('.sp-strip.b').animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:500,fill:'forwards',easing:E});
-    const fade=sp.animate([{opacity:1},{opacity:0}],{duration:450,delay:450,fill:'forwards'});
-    setTimeout(()=>document.documentElement.classList.remove('splashing'),500);
+    logo.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:700*K,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+    for(const el of [$('spWord'),$('spTag'),$('spSkip'),$('spCont')])el.animate([{opacity:1},{opacity:0}],{duration:300*K,fill:'forwards'});
+    sp.querySelector('.sp-strip.t').animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:500*K,fill:'forwards',easing:E});
+    sp.querySelector('.sp-strip.b').animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:500*K,fill:'forwards',easing:E});
+    const fade=sp.animate([{opacity:1},{opacity:0}],{duration:450*K,delay:450*K,fill:'forwards'});
+    setTimeout(()=>document.documentElement.classList.remove('splashing'),500*K);
     fade.onfinish=()=>{sp.style.display='none';logo.getAnimations().forEach(x=>x.cancel());onDone&&onDone()}};
-  const t=setTimeout(finish,3000);sp.onclick=()=>{clearTimeout(t);finish()};
+  const t=setTimeout(finish,3000*K);sp.onclick=()=>{clearTimeout(t);finish()};
   const key=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){removeEventListener('keydown',key);clearTimeout(t);finish()}};addEventListener('keydown',key)};
 // Reduced motion: on the plain background (there from the first frame, so the page never flashes), the finished
 // logo, word and tagline fade in, then the whole screen fades out. About 1 s; nothing moves or draws.
 export const playCalm=(onDone)=>{const sp=$('splash');if(!sp||!sp.animate){onDone&&onDone();return}
+  window.__mnIntro=true;
   $('spWord').textContent=S().brand;$('spTag').textContent=S().tag;$('spSkip').textContent=app.lang==='ar'?'تخطي':'Skip';
   $('spWord').style.clipPath='none';$('spTag').style.opacity=1;$('spBand').setAttribute('opacity','.16');$('spCont').innerHTML='';
   const stage=sp.querySelector('.stage'),show=stage.animate([{opacity:0},{opacity:1,offset:.3},{opacity:1}],{duration:1000,easing:'linear',fill:'forwards'});
