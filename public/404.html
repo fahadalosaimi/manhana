@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة مو موجودة · منحنى</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a2d13">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"SaudiWeb";src:url(/fonts/SaudiWeb-Bold.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alnaseeb";src:url(/fonts/Alnaseeb-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+:root{--bg:#fffdf9;--ink:#2b1408;--muted:#6b5446;--date:#5a2d13;--gold:#e5a92f;--sand:#f5e8d4;--hi:#c0303f;--line:#e8dccb;--btn:#5a2d13;--btnInk:#fffdf9;--code:#5a2d13;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-mn-theme="light"]){--bg:#120d0a;--ink:#f4efe4;--muted:#c9b8a6;--line:#3a2a20;--btn:#e5a92f;--btnInk:#2b1408;--code:#e5a92f;color-scheme:dark}}
+:root[data-mn-theme="dark"]{--bg:#120d0a;--ink:#f4efe4;--muted:#c9b8a6;--line:#3a2a20;--btn:#e5a92f;--btnInk:#2b1408;--code:#e5a92f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.sadu{display:block;width:100%;height:26px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 16px;gap:10px}
+.mark{width:96px;height:96px;margin-bottom:6px}
+.code{font:700 clamp(64px,16vw,120px)/1 "SaudiWeb","IBM Plex Sans Arabic",sans-serif;color:var(--code);margin:0;letter-spacing:.02em}
+h1{font:700 clamp(26px,6vw,40px)/1.25 "SaudiWeb","IBM Plex Sans Arabic",sans-serif;margin:0}
+p{margin:0;color:var(--muted);max-width:34ch}
+.en{direction:ltr;font-family:"Segoe UI",system-ui,sans-serif;font-size:16px}
+.flat{width:min(320px,80vw);height:56px;margin:8px 0}
+a.home{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:24px;background:var(--btn);color:var(--btnInk);font-weight:600;text-decoration:none;margin-top:14px}
+a.home:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.home .en{color:inherit;font-size:14px;opacity:.85}
+</style>
+<script>try{var t=localStorage.getItem('mn-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-mn-theme',t)}catch(e){}</script>
+</head>
+<body>
+<svg class="sadu" aria-hidden="true"><defs><pattern id="sadu" width="48" height="26" patternUnits="userSpaceOnUse">
+  <rect width="48" height="26" fill="#5a2d13"/>
+  <polygon points="0,26 12,9 24,26" fill="#e5a92f"/><polygon points="24,26 36,9 48,26" fill="#f5e8d4"/>
+  <polygon points="6,26 12,17 18,26" fill="#5a2d13"/><polygon points="30,26 36,17 42,26" fill="#c0303f"/>
+  <polygon points="12,0 18,6 12,12 6,6" fill="#f5e8d4"/><polygon points="36,0 42,6 36,12 30,6" fill="#e5a92f"/>
+  <circle cx="24" cy="6" r="1.6" fill="#e5a92f"/><circle cx="0" cy="6" r="1.6" fill="#e5a92f"/><circle cx="48" cy="6" r="1.6" fill="#e5a92f"/>
+</pattern></defs><rect width="100%" height="26" fill="url(#sadu)"/></svg>
+<main>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#5a2d13"/>
+    <rect x="8" y="34" width="48" height="11" rx="3" fill="#f5e8d4" opacity=".16"/>
+    <path d="M9 44C20 44 22 16 33 16S45 42 55 37" fill="none" stroke="#e5a92f" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="16" r="5" fill="#fff3d6"/>
+    <polygon points="10,58 14,52 18,58" fill="#e5a92f"/><polygon points="18,58 22,52 26,58" fill="#c0303f"/><polygon points="26,58 30,52 34,58" fill="#e5a92f"/><polygon points="34,58 38,52 42,58" fill="#c0303f"/><polygon points="42,58 46,52 50,58" fill="#e5a92f"/>
+  </svg>
+  <p class="code" aria-hidden="true">٤٠٤</p>
+  <h1>هالصفحة ما لها منحنى</h1>
+  <p>الرابط اللي فتحته مو موجود، أو تغيّر مكانه.</p>
+  <p class="en" lang="en">This page has no curve: the link you opened does not exist or has moved.</p>
+  <svg class="flat" viewBox="0 0 320 56" aria-hidden="true"><line x1="0" y1="40" x2="320" y2="40" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/><path d="M4 40H316" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="40" r="6" fill="var(--gold)"/></svg>
+  <a class="home" href="/">ارجع للرئيسية <span class="en" lang="en">Back to home</span></a>
+</main>
+<svg class="sadu" aria-hidden="true"><rect width="100%" height="26" fill="url(#sadu)"/></svg>
+</body>
+</html>
