@@ -99,3 +99,6 @@ replays on nav-logo click.
 
 Fahad, final-year CS (AI track) at Shaqra University. Knows Python/FastAPI, React, SQL.
 Replies in Saudi Arabic; be direct, no flattery, flag weaknesses and unverified claims.
+- **Always reply to Fahad in Arabic (natural white Saudi dialect)**: answers, summaries, tables,
+  questions and progress notes. File paths, commands and code stay as they are inside the Arabic
+  text; code, commit messages and PR descriptions stay in English unless he asks otherwise.
