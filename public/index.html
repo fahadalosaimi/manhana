@@ -120,7 +120,7 @@ sp.addEventListener('click',skip);addEventListener('keydown',e=>{if(e.key==='Esc
     <p class="lead" data-t="lead">اكتب أكلك أو قله بصوتك مثل ما تتكلم، ونرسم لك وش بيصير لسكرك في الأربع ساعات الجاية.</p>
     <div class="ask">
       <textarea id="mealTxt" rows="2" data-ta="mealAria" aria-label="وش أكلت"></textarea>
-      <button type="button" id="mic" hidden data-t="mic">قلها بصوتك</button>
+      <button type="button" id="mic" class="pending" data-t="mic">قلها بصوتك</button>
       <button type="button" class="go" id="go" data-t="go">احسب</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -128,7 +128,7 @@ sp.addEventListener('click',skip);addEventListener('keydown',e=>{if(e.key==='Esc
     <div class="row">
       <div class="seg" role="group" id="profiles"></div>
       <label class="wt" for="wt"><span data-t="wtL">وزنك</span> <input id="wt" type="number" inputmode="numeric" min="30" max="200" step="1" value="70"> <span data-t="kg">كغ</span></label>
-      <button type="button" id="listen" hidden data-t="listen">اسمع النتيجة</button>
+      <button type="button" id="listen" class="pending" data-t="listen">اسمع النتيجة</button>
     </div>
     <div class="fig" role="img" data-ta="chartAria" aria-label="منحنى السكر"><svg id="chart"></svg></div>
     <div class="legend">
@@ -138,7 +138,7 @@ sp.addEventListener('click',skip);addEventListener('keydown',e=>{if(e.key==='Esc
       <span><i style="background:var(--ink);width:10px;height:10px;border-radius:50%"></i><span data-t="lgRd">قراءاتك</span></span>
       <span><i style="background:var(--hi);height:2px"></i><span data-t="lgLim">حد ١٨٠</span></span>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="figs" id="figs"><!-- invisible placeholders with the default cards' shape, so nothing below jumps when the real cards arrive --><div class="stat ph" aria-hidden="true"><span>أعلى ما يوصل</span><b>٢٤٧</b><small>بعد ٨٢ دقيقة · ٦٥ غ نشويات</small></div><div class="stat ph" aria-hidden="true"><span>وقت فوق ١٨٠</span><b>١٤٢ د</b><small>وبعد ساعتين ٢٢٥</small></div><div class="stat ph" aria-hidden="true"><span>لو غيّرت</span><b>٢١٩</b><small>أقل بـ ٢٧</small></div><div class="stat ph" aria-hidden="true"><span>منحناك أنت</span><b>٢٥٩</b><small>مضبوط على قراءاتك</small></div></div>
     <p class="note medic" data-t="discShort">للتعليم بس، مو بديل عن الطبيب. ما نحسب الأدوية ولا الإنسولين ولا هبوط السكر.</p>
   </div>
 </header>
