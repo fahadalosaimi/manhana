@@ -3,13 +3,13 @@ import { app } from './state.js';
 import { $, RM } from './dom.js';
 import { L, num, S, tr } from './i18n.js';
 import { PROFILES } from './model.js';
-import { aiOn, aiSugs, parse } from './ai.js';
+import { aiOn, aiSugs, parse, parseStatus } from './ai.js';
 import { attachHover, countUp, drawSky, withMode } from './chart.js';
 import { drawMain, fit, run, showFit } from './meal.js';
 import { localSugs, markSug, renderSugs } from './suggest.js';
 import { clock, drawRam } from './ramadan.js';
 import { applyLang, applyTheme } from './settings.js';
-import { decorateSadu, playIntro, replayIntro } from './intro.js';
+import { decorateSadu, playCalm, playIntro, replayIntro } from './intro.js';
 import { drawDots, ioP, onScroll, pages, setNavH } from './nav.js';
 import { boot } from './capabilities.js';
 
@@ -27,8 +27,10 @@ $('sgGo').addEventListener('click',async()=>{$('sgGo').disabled=true;$('sgStatus
   try{if(aiOn()){const r=await aiSugs();if(r.length){app.sugs=r;by='ai'}else app.sugs=localSugs()}else app.sugs=localSugs()}catch(e){app.sugs=localSugs();if(e&&e.code==='not_granted')app.sampleFn=null}
   app.altOverride=null;renderSugs();$('sgStatus').textContent=by==='ai'?S().sgDoneAI:S().sgDoneLocal;$('sgGo').disabled=false});
 $('ramGo').addEventListener('click',async()=>{$('ramGo').disabled=true;$('ramStatus').textContent=S().stReading;
-  for(const [k,id] of [['ift','rIft'],['main','rMain'],['suh','rSuh']]){const r=await parse($(id).value.trim()||'-',$('ramStatus'));app.ram[k]=r.items}
-  $('ramGo').disabled=false;$('ramStatus').textContent=S().stDone;drawRam()});
+  const read=[];
+  for(const [k,id] of [['ift','rIft'],['main','rMain'],['suh','rSuh']]){const t=$(id).value.trim();const r=await parse(t||'-',$('ramStatus'));app.ram[k]=r.items;if(t)read.push(r)}
+  // "Done" only if the AI read every meal that was typed; otherwise say the dictionary was used (or that the AI was busy)
+  $('ramGo').disabled=false;$('ramStatus').textContent=parseStatus(read.find(r=>r.why==='rate')||read.find(r=>r.by!=='ai')||{by:'ai'});drawRam()});
 for(const id of['rSplit','rWalk','tIft','tSuh'])$(id).addEventListener('change',drawRam);
 $('bLang').addEventListener('click',()=>{app.lang=app.lang==='ar'?'en':'ar';try{localStorage.setItem('mn-lang',app.lang)}catch(e){}applyLang()});
 $('bTheme').addEventListener('click',()=>{{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255];app.theme=(+m[0]+ +m[1]+ +m[2])<300?'light':'dark'};try{localStorage.setItem('mn-theme',app.theme)}catch(e){}applyTheme();app.animate=false;withMode('static',()=>{drawMain();drawRam()});app.animate=true});
@@ -37,16 +39,18 @@ $('wt').value=app.weight;
 $('wt').addEventListener('change',()=>{const w=Math.round(+$('wt').value);if(!(w>=30&&w<=200)){$('wt').value=app.weight;return}app.weight=w;try{localStorage.setItem('mn-wt',w)}catch(e){}app.fitted=null;showFit();$('fitNote').textContent=S().calEx;app.altOverride=null;app.sugs=localSugs();renderSugs();drawMain();drawRam()});
 $('profiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;app.profile=b.dataset.p;try{localStorage.setItem('mn-profile',app.profile)}catch(err){}for(const x of $('profiles').children)x.setAttribute('aria-pressed',x.dataset.p===app.profile);app.fitted=null;showFit();$('fitNote').textContent=S().calEx;drawMain();drawRam()});
 if(document.body.classList.contains('big')){$('bFont').setAttribute('aria-pressed','true');$('bFont').textContent='أ−'}
-const roM=new ResizeObserver(()=>{app.animate=false;withMode('static',drawMain);app.animate=true});
+// redraw a chart only when its size really changed (the first callback fires at the size it was just drawn at)
+const sameSize=svg=>svg._sc&&svg._sc.W===svg.clientWidth&&svg._sc.H===svg.clientHeight;
+const roM=new ResizeObserver(()=>{if(sameSize($('chart')))return;app.animate=false;withMode('static',drawMain);app.animate=true});
 roM.observe($('chart'));
-const roR=new ResizeObserver(()=>{app.animate=false;withMode('static',drawRam);drawSky();app.animate=true});
+const roR=new ResizeObserver(()=>{drawSky();if(sameSize($('ramChart')))return;app.animate=false;withMode('static',drawRam);app.animate=true});
 roR.observe($('ramChart'));
 applyLang();
 attachHover($('chart'),t=>t?tr('tipAfter',{m:num(t)}):S().eat);
 attachHover($('ramChart'),t=>clock(t));
 // first draws: curve draws itself (after the intro, if it plays)
-if($('splash')){playIntro(()=>withMode('draw',drawMain))}else withMode('draw',drawMain);
-document.querySelector('.brand').addEventListener('click',e=>{if(!$('splash')||RM)return;e.preventDefault();replayIntro()});
+if($('splash')){(RM?playCalm:playIntro)(()=>withMode('draw',drawMain))}else withMode('draw',drawMain);
+document.querySelector('.brand').addEventListener('click',e=>{if(!$('splash'))return;e.preventDefault();replayIntro()});
 decorateSadu();
 addEventListener('resize',()=>{clearTimeout(window.__sd);window.__sd=setTimeout(decorateSadu,200)});
 drawDots();

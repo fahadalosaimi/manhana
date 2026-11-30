@@ -30,7 +30,7 @@ export const drawChart=(svg,cfg)=>{const st=chartState.get(svg)||{};cancelAnimat
       render(svg,mix);st.shown={...mix,yMaxUsed:mix.yMax};if(k<1)st.raf=requestAnimationFrame(step);else{st.shown={...cfg,yMaxUsed:toMax}}};
     st.raf=requestAnimationFrame(step);return}
   if(!render(svg,cfg))return;const all=cfg.series.flatMap(s=>s.data.map(d=>d.g)).concat((cfg.dots||[]).map(d=>d.g));st.shown={...cfg,yMaxUsed:Math.max(260,Math.ceil(Math.max(...all)/40)*40+20)};
-  if(m==='draw')for(const p of svg.querySelectorAll('.ln')){if(p.getAttribute('stroke-dasharray'))continue;const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.3s cubic-bezier(.3,.7,.2,1)';p.style.strokeDashoffset=0}};
+  if(m==='draw')for(const p of svg.querySelectorAll('.ln')){if(p.getAttribute('stroke-dasharray'))continue;const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)';p.style.strokeDashoffset=0}};
 export const withMode=(m,f)=>{const o=mode;mode=m;try{f()}finally{mode=o}};
 // crosshair + tooltip
 export const attachHover=(svg,label)=>{const fig=svg.parentElement;const ov=document.createElementNS('http://www.w3.org/2000/svg','svg');ov.setAttribute('class','xh');fig.appendChild(ov);const tip=document.createElement('div');tip.className='tip';fig.appendChild(tip);
@@ -47,7 +47,8 @@ export const statsHTML=cards=>cards.map((c,i)=>`<div class="stat"><span>${esc(c.
 export const countUp=root=>{if(!app.animate||RM)return;let i=0;for(const b of root.querySelectorAll('b[data-v]')){const key=root.id+(i++),to=+b.dataset.v,from=counters.has(key)?counters.get(key):0,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/700),e=1-(1-k)**3;b.textContent=b.dataset.pre+num(from+(to-from)*e)+b.dataset.suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);counters.set(key,to)}};
 export const spark=(a,b)=>{const W=300,H=76,all=a.concat(b).map(d=>d.g),lo=Math.min(...all)-5,hi=Math.max(...all)+5;const x=t=>rtl()?W-(t/240)*W:(t/240)*W,y=g=>H-4-(g-lo)/(hi-lo)*(H-8);const p=s=>s.filter((d,i)=>i%4===0).map((d,i)=>(i?'L':'M')+x(d.t).toFixed(1)+' '+y(d.g).toFixed(1)).join('');
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${180>lo&&180<hi?`<line x1="0" x2="${W}" y1="${y(180)}" y2="${y(180)}" stroke="var(--hi)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`:''}<path d="${p(a)}" fill="none" stroke="var(--date)" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="${p(b)}" fill="none" stroke="var(--me)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`};
-export const drawSky=()=>{const s=$('sky'),W=s.clientWidth||1200;let seed=7,g='';const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// The sky depends only on width and direction (fixed seed), so skip redraws that would produce the same stars.
+export const drawSky=()=>{const s=$('sky'),W=s.clientWidth||1200,key=W+(rtl()?'r':'l');if(s._key===key)return;s._key=key;let seed=7,g='';const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   for(let i=0;i<Math.round(W/16);i++){const x=rnd()*W,y=6+rnd()*80,r=rnd()*1.4+.4;g+=`<circle class="${i%3?'':'tw'}" style="animation-delay:${(rnd()*3).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.4+rnd()*.6).toFixed(2)}"/>`}
   const cx=rtl()?Math.max(48,W*.06):W-Math.max(48,W*.06);g+=`<mask id="cres"><rect width="${W}" height="92" fill="#fff"/><circle cx="${cx+(rtl()?10:-10)}" cy="40" r="22" fill="#000"/></mask><circle cx="${cx}" cy="46" r="24" fill="#e8b45a" mask="url(#cres)"/>`;
   s.innerHTML=g};

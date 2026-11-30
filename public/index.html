@@ -6,8 +6,29 @@
 <title>منحنى</title>
 <meta name="description" content="منحنى: اكتب وش أكلت ونرسم لك منحنى سكر الدم المتوقع، مع بدائل ونصايح ووضع رمضان.">
 <meta name="theme-color" content="#5a2d13">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://manhana.netlify.app/">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="منحنى · Manhana">
+<meta property="og:title" content="منحنى · كل لقمة لها منحنى">
+<meta property="og:description" content="اكتب وش أكلت ونرسم لك منحنى سكر الدم المتوقع في الأربع ساعات الجاية، مع بدائل ونصايح ووضع رمضان. موقع تعليمي، مو بديل عن الطبيب.">
+<meta property="og:url" content="https://manhana.netlify.app/">
+<meta property="og:image" content="https://manhana.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار منحنى: منحنى سكر بلون العسل على مربع بلون التمر، مع عبارة كل لقمة لها منحنى">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="منحنى · كل لقمة لها منحنى">
+<meta name="twitter:description" content="اكتب وش أكلت ونرسم لك منحنى سكر الدم المتوقع، مع بدائل ونصايح ووضع رمضان. موقع تعليمي.">
+<meta name="twitter:image" content="https://manhana.netlify.app/og.png">
+<meta name="twitter:image:alt" content="شعار منحنى: منحنى سكر بلون العسل على مربع بلون التمر">
+<link rel="preload" href="fonts/SaudiWeb-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="modulepreload" href="js/state.js">
 <link rel="modulepreload" href="js/dom.js">
@@ -44,7 +65,8 @@
   </pattern>
 </defs></svg>
 
-<nav>
+<a class="skiplink" href="#main" data-t="skipMain">تخطَّ إلى المحتوى</a>
+<nav data-ta="navAria" aria-label="التنقل الرئيسي">
   <svg class="sadu" aria-hidden="true" style="height:10px"><rect class="drift" width="200%" height="10" fill="url(#sadu)"/></svg>
   <div class="navin">
     <a class="brand" href="#top" aria-label="منحنى">
@@ -81,19 +103,24 @@
     <p class="wm" id="spWord">منحنى</p>
     <p class="tg" id="spTag">كل لقمة لها منحنى</p>
   </div>
-  <button type="button" class="skip" id="spSkip">تخطي</button>
+  <button type="button" class="skip" id="spSkip" tabindex="-1">تخطي</button>
   <svg class="sp-strip b" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
 </div>
-<script>{let show=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
+<script>{let show=true;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}const sp=document.getElementById('splash');
+if(!show)sp.remove();else{document.documentElement.classList.add('splashing');
+// skip works from the first frame, before the modules load; intro.js takes over (window.__mnIntro) once it starts
+const skip=()=>{if(window.__mnIntro||!sp.isConnected)return;try{sessionStorage.setItem('mn-intro','1')}catch(e){}sp.remove();document.documentElement.classList.remove('splashing')};
+sp.addEventListener('click',skip);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')skip()})}}</script>
 <div id="prog" aria-hidden="true"></div>
-<div class="dots" id="dots" role="navigation" aria-label="الأقسام"></div>
+<div class="dots" id="dots" role="navigation" data-ta="dotsAria" aria-label="الأقسام"></div>
+<main id="main" tabindex="-1">
 <header class="band hero page" id="top">
   <div class="wrap" id="meal">
     <h1 data-t="h1">وش أكلت؟ نوريك وش بيسوي في سكرك</h1>
     <p class="lead" data-t="lead">اكتب أكلك أو قله بصوتك مثل ما تتكلم، ونرسم لك وش بيصير لسكرك في الأربع ساعات الجاية.</p>
     <div class="ask">
       <textarea id="mealTxt" rows="2" data-ta="mealAria" aria-label="وش أكلت"></textarea>
-      <button type="button" id="mic" hidden data-t="mic">قلها بصوتك</button>
+      <button type="button" id="mic" class="pending" data-t="mic">قلها بصوتك</button>
       <button type="button" class="go" id="go" data-t="go">احسب</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -101,7 +128,7 @@
     <div class="row">
       <div class="seg" role="group" id="profiles"></div>
       <label class="wt" for="wt"><span data-t="wtL">وزنك</span> <input id="wt" type="number" inputmode="numeric" min="30" max="200" step="1" value="70"> <span data-t="kg">كغ</span></label>
-      <button type="button" id="listen" hidden data-t="listen">اسمع النتيجة</button>
+      <button type="button" id="listen" class="pending" data-t="listen">اسمع النتيجة</button>
     </div>
     <div class="fig" role="img" data-ta="chartAria" aria-label="منحنى السكر"><svg id="chart"></svg></div>
     <div class="legend">
@@ -111,7 +138,8 @@
       <span><i style="background:var(--ink);width:10px;height:10px;border-radius:50%"></i><span data-t="lgRd">قراءاتك</span></span>
       <span><i style="background:var(--hi);height:2px"></i><span data-t="lgLim">حد ١٨٠</span></span>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="figs" id="figs"><!-- invisible placeholders with the default cards' shape, so nothing below jumps when the real cards arrive --><div class="stat ph" aria-hidden="true"><span>أعلى ما يوصل</span><b>٢٤٧</b><small>بعد ٨٢ دقيقة · ٦٥ غ نشويات</small></div><div class="stat ph" aria-hidden="true"><span>وقت فوق ١٨٠</span><b>١٤٢ د</b><small>وبعد ساعتين ٢٢٥</small></div><div class="stat ph" aria-hidden="true"><span>لو غيّرت</span><b>٢١٩</b><small>أقل بـ ٢٧</small></div><div class="stat ph" aria-hidden="true"><span>منحناك أنت</span><b>٢٥٩</b><small>مضبوط على قراءاتك</small></div></div>
+    <p class="note medic" data-t="discShort">للتعليم بس، مو بديل عن الطبيب. ما نحسب الأدوية ولا الإنسولين ولا هبوط السكر.</p>
   </div>
 </header>
 <svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
@@ -211,6 +239,7 @@
     </div>
   </div>
 </section>
+</main>
 <svg class="sadu" aria-hidden="true"><rect class="drift" width="200%" height="26" fill="url(#sadu)"/></svg>
 
 <script type="module" src="js/main.js"></script>
