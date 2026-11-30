@@ -84,7 +84,7 @@
   <button type="button" class="skip" id="spSkip">تخطي</button>
   <svg class="sp-strip b" aria-hidden="true"><rect width="200%" height="30" fill="url(#sadu)"/></svg>
 </div>
-<script>{let show=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
+<script>{let show=true;try{if(sessionStorage.getItem('mn-intro'))show=false}catch(e){}if(show)document.documentElement.classList.add('splashing');else document.getElementById('splash').remove()}</script>
 <div id="prog" aria-hidden="true"></div>
 <div class="dots" id="dots" role="navigation" aria-label="الأقسام"></div>
 <header class="band hero page" id="top">

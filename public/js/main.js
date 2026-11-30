@@ -9,7 +9,7 @@ import { drawMain, fit, run, showFit } from './meal.js';
 import { localSugs, markSug, renderSugs } from './suggest.js';
 import { clock, drawRam } from './ramadan.js';
 import { applyLang, applyTheme } from './settings.js';
-import { decorateSadu, playIntro, replayIntro } from './intro.js';
+import { decorateSadu, playCalm, playIntro, replayIntro } from './intro.js';
 import { drawDots, ioP, onScroll, pages, setNavH } from './nav.js';
 import { boot } from './capabilities.js';
 
@@ -47,8 +47,8 @@ applyLang();
 attachHover($('chart'),t=>t?tr('tipAfter',{m:num(t)}):S().eat);
 attachHover($('ramChart'),t=>clock(t));
 // first draws: curve draws itself (after the intro, if it plays)
-if($('splash')){playIntro(()=>withMode('draw',drawMain))}else withMode('draw',drawMain);
-document.querySelector('.brand').addEventListener('click',e=>{if(!$('splash')||RM)return;e.preventDefault();replayIntro()});
+if($('splash')){(RM?playCalm:playIntro)(()=>withMode('draw',drawMain))}else withMode('draw',drawMain);
+document.querySelector('.brand').addEventListener('click',e=>{if(!$('splash'))return;e.preventDefault();replayIntro()});
 decorateSadu();
 addEventListener('resize',()=>{clearTimeout(window.__sd);window.__sd=setTimeout(decorateSadu,200)});
 drawDots();
