@@ -3,7 +3,7 @@ import { app } from './state.js';
 import { $, RM } from './dom.js';
 import { L, num, S, tr } from './i18n.js';
 import { PROFILES } from './model.js';
-import { aiOn, aiSugs, parse } from './ai.js';
+import { aiOn, aiSugs, parse, parseStatus } from './ai.js';
 import { attachHover, countUp, drawSky, withMode } from './chart.js';
 import { drawMain, fit, run, showFit } from './meal.js';
 import { localSugs, markSug, renderSugs } from './suggest.js';
@@ -27,8 +27,10 @@ $('sgGo').addEventListener('click',async()=>{$('sgGo').disabled=true;$('sgStatus
   try{if(aiOn()){const r=await aiSugs();if(r.length){app.sugs=r;by='ai'}else app.sugs=localSugs()}else app.sugs=localSugs()}catch(e){app.sugs=localSugs();if(e&&e.code==='not_granted')app.sampleFn=null}
   app.altOverride=null;renderSugs();$('sgStatus').textContent=by==='ai'?S().sgDoneAI:S().sgDoneLocal;$('sgGo').disabled=false});
 $('ramGo').addEventListener('click',async()=>{$('ramGo').disabled=true;$('ramStatus').textContent=S().stReading;
-  for(const [k,id] of [['ift','rIft'],['main','rMain'],['suh','rSuh']]){const r=await parse($(id).value.trim()||'-',$('ramStatus'));app.ram[k]=r.items}
-  $('ramGo').disabled=false;$('ramStatus').textContent=S().stDone;drawRam()});
+  const read=[];
+  for(const [k,id] of [['ift','rIft'],['main','rMain'],['suh','rSuh']]){const t=$(id).value.trim();const r=await parse(t||'-',$('ramStatus'));app.ram[k]=r.items;if(t)read.push(r)}
+  // "Done" only if the AI read every meal that was typed; otherwise say the dictionary was used (or that the AI was busy)
+  $('ramGo').disabled=false;$('ramStatus').textContent=parseStatus(read.find(r=>r.why==='rate')||read.find(r=>r.by!=='ai')||{by:'ai'});drawRam()});
 for(const id of['rSplit','rWalk','tIft','tSuh'])$(id).addEventListener('change',drawRam);
 $('bLang').addEventListener('click',()=>{app.lang=app.lang==='ar'?'en':'ar';try{localStorage.setItem('mn-lang',app.lang)}catch(e){}applyLang()});
 $('bTheme').addEventListener('click',()=>{{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255];app.theme=(+m[0]+ +m[1]+ +m[2])<300?'light':'dark'};try{localStorage.setItem('mn-theme',app.theme)}catch(e){}applyTheme();app.animate=false;withMode('static',()=>{drawMain();drawRam()});app.animate=true});
