@@ -9,11 +9,15 @@ const bootPublic=async()=>{
   try{const r=await fetch('/api/ai',{method:'GET'});if(r.ok){const j=await r.json();if(j&&j.ok)app.aiMode='server'}}catch(e){}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){const mic=$('mic');mic.hidden=false;let rec=null;
-    mic.addEventListener('click',()=>{if(rec){rec.stop();return}rec=new SR();rec.lang=app.lang==='ar'?'ar-SA':'en-US';rec.interimResults=true;$('mealTxt').value='';mic.classList.add('on');mic.textContent=S().micStop;
-      rec.onresult=e=>{let fin='',part='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript+' '):(part+=r[0].transcript));$('mealTxt').value=fin.trim();$('status').textContent=part?'… '+part:''};
-      rec.onerror=e=>{$('status').textContent=e.error==='not-allowed'?S().micNo:S().micErr};
-      rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent=S().mic;if($('mealTxt').value.trim())run()};
-      try{rec.start()}catch(e){rec=null;mic.classList.remove('on')}})}
+    // Speech recognition exists in some browsers that cannot actually run it (e.g. Safari with Siri off):
+    // then hide the button and say so, instead of a button that does nothing. Typed text is kept if nothing was heard.
+    const unavailable=()=>{mic.hidden=true;$('status').textContent=S().micNA};
+    mic.addEventListener('click',()=>{if(rec){rec.stop();return}const before=$('mealTxt').value;let heard=false;
+      rec=new SR();rec.lang=app.lang==='ar'?'ar-SA':'en-US';rec.interimResults=true;$('mealTxt').value='';mic.classList.add('on');mic.textContent=S().micStop;
+      rec.onresult=e=>{heard=true;let fin='',part='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript+' '):(part+=r[0].transcript));$('mealTxt').value=fin.trim();$('status').textContent=part?'… '+part:''};
+      rec.onerror=e=>{if(['service-not-allowed','language-not-supported','audio-capture'].includes(e.error))unavailable();else $('status').textContent=e.error==='not-allowed'?S().micNo:S().micErr};
+      rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent=S().mic;if(!heard){$('mealTxt').value=before;return}if($('mealTxt').value.trim())run()};
+      try{rec.start()}catch(e){rec=null;mic.classList.remove('on');mic.textContent=S().mic;$('mealTxt').value=before;unavailable()}})}
   if(window.speechSynthesis){const b=$('listen');b.hidden=false;
     b.addEventListener('click',()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();b.textContent=S().listen;return}const u=new SpeechSynthesisUtterance(app.lastSay);u.lang=app.lang==='ar'?'ar-SA':'en-US';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(app.lang==='ar'?'ar':'en'));if(v)u.voice=v;u.onend=()=>{b.textContent=S().listen};b.textContent=S().listenStop;speechSynthesis.speak(u)})}};
 export const boot=async()=>{if(!window.claude||!window.claude.use){bootPublic();return}
