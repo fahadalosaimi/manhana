@@ -3,8 +3,11 @@
 Educational blood-sugar simulator for Saudi users. The user types or says a meal in Saudi dialect;
 the app draws the expected glucose curve for 4 hours, offers "what if" changes, AI swaps and tips,
 personal calibration from meter readings, and a 24-hour Ramadan mode.
-Built for the Nmakken AI Hackathon 2026 (submission due 5 Dec 2026, 11:59 pm KSA); also meant to
-stand as a portfolio project, so code quality matters, not only the demo.
+Built for the Nmakken AI Hackathon 2026; also meant to stand as a portfolio project, so code
+quality matters, not only the demo.
+- Submission date: **not set yet**; Nmakken will send the dates. Do not assume a deadline.
+- The owner wants the work finished on 1 Dec 2026, not left for the deadline.
+- What gets submitted: **two files, a PowerPoint deck and a video.**
 
 Live: https://manhana.netlify.app · Repo: https://github.com/fahadalosaimi/manhana
 
@@ -86,7 +89,8 @@ replays on nav-logo click.
 2. Then re-record the two demo GIFs so they show the AI reading the meal (status «تم، هذا منحنى
    سكرك المتوقع.» / "Done…", not the dictionary message the current `docs/screens/demo.gif`
    shows): an Arabic one for `README.md` and an English one for `README.en.md`.
-3. Demo script and pitch; testing with 3+ real people of different ages (owner's phone checklist).
+3. The two submission files: a PowerPoint deck and a demo video (write the video script first).
+4. Testing with 3+ real people of different ages (owner's phone checklist).
 
 Done: README with equations, sources, limits and licence (#4); Ramadan status line (#3).
 
