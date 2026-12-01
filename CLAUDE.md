@@ -84,15 +84,12 @@ replays on nav-logo click.
 
 ## Open work (in order)
 
-1. After the owner adds Anthropic credit: test `parse` and `suggest` on the live site with five
-   different meals in Saudi dialect and report the results.
-2. Then re-record the two demo GIFs so they show the AI reading the meal (status «تم، هذا منحنى
-   سكرك المتوقع.» / "Done…", not the dictionary message the current `docs/screens/demo.gif`
-   shows): an Arabic one for `README.md` and an English one for `README.en.md`.
-3. The two submission files: a PowerPoint deck and a demo video (write the video script first).
-4. Testing with 3+ real people of different ages (owner's phone checklist).
+1. The two submission files: a PowerPoint deck and a demo video (write the video script first).
+2. Testing with 3+ real people of different ages (owner's phone checklist).
 
-Done: README with equations, sources, limits and licence (#4); Ramadan status line (#3).
+Done: README with equations, sources, limits and licence (#4); Ramadan status line (#3);
+AI tested live with five Saudi-dialect meals and `suggest` fixed (#7); README GIFs re-recorded
+with the AI reading the meal, `docs/screens/demo-ar.gif` and `demo-en.gif` (#8).
 
 ## Deploy notes
 
@@ -100,8 +97,12 @@ Done: README with equations, sources, limits and licence (#4); Ramadan status li
   any repo file. Deploys 0e91548..d52e648 failed because `ANTHROPIC_API_KEY`'s stored value was
   not a real key and matched every line naming the variable. Fixed 29 Nov 2026 by re-entering
   the real key; first good deploy 8253aed. Don't turn scanning off to get a deploy through.
-- The Anthropic account has no credit yet, so `POST /api/ai` returns 502 on the live site and
-  the page falls back to the local dictionary. That is expected until credit is added.
+- The Anthropic account has credit since 1 Dec 2026; `/api/ai` works on the live site. If it
+  returns 502 again, check the credit first; the page falls back to the local dictionary.
+- `claude-haiku-5-5` thinks by default and thinking counts against `max_tokens`; that cut the
+  `suggest` JSON off and returned no suggestions (#7). Keep `thinking: {type: "disabled"}`.
+- Number inputs show digits in the browser's own locale, not the page's `lang` (an Arabic-locale
+  browser shows ٧٠ on the English page). Record English screenshots with `--lang=en-US`.
 
 ## Working with the owner
 
