@@ -2,7 +2,7 @@
 
 **[العربية](README.md)** · **Every bite has a curve**
 
-![You type a meal in your own words; the curve draws itself and is recalculated](docs/screens/demo.gif)
+![You type a meal in your own words; the AI reads it and the curve is recalculated](docs/screens/demo-en.gif)
 
 An educational blood-sugar simulator for after meals, designed for Saudi users. You type your meal in your own dialect or say it out loud, and it draws the expected glucose curve for the next 4 hours, and shows what happens if you change the portion or walk after eating. A Ramadan mode draws a full fasting day.
 
